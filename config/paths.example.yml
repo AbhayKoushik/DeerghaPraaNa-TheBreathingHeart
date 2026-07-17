@@ -1,0 +1,21 @@
+# Copy this file to config/paths.local.yml to override any path locally.
+# config/paths.local.yml is intentionally ignored by Git.
+
+project_root: "."
+
+data:
+  raw: "data/raw"
+  interim: "data/interim"
+  external: "data/external"
+  processed: "data/processed"
+
+outputs:
+  models: "outputs/models"
+  figures: "outputs/figures"
+  tables: "outputs/tables"
+  logs: "outputs/logs"
+  temporary: "outputs/tmp"
+
+config:
+  analysis: "config/analysis.yml"
+  exclusions: "config/exclusions.csv"

@@ -1,0 +1,72 @@
+project:
+  id: deerghapraana-breathing-heart
+  design: within-subject crossover
+  conditions:
+    reference: control
+    comparison: deep
+  phases:
+    - rs1
+    - rs2
+    - train1
+    - test1
+    - train2
+    - test2
+    - rs3
+    - rs4
+
+samples:
+  recruited: 81
+  completed_both_sessions: 79
+
+  physiology:
+    eligible_n: 71
+    respiration_eligible_n: 71
+    analysis_label: HRV and respiration-linked physiology
+    joint_with_dass_models_performed: false
+
+  dass:
+    eligible_n: 76
+    analysis_label: DASS-21
+    joint_with_hrv_models_performed: false
+
+  physiology_dass_overlap:
+    n: 69
+    used_as_an_analysis_sample: false
+    note: >
+      This overlap is descriptive only. The manuscript contains separate
+      physiological and DASS analyses and no model requiring both domains.
+
+outcomes:
+  physiology:
+    - mean_hr
+    - rmssd
+    - sdnn
+    - cvrmssd
+    - lf_power
+    - hf_power
+    - lf_hf_ratio
+    - SAI
+    - PAI
+    - SAI_PAI
+    - RSA_pv_phase_s
+    - HF_resp_power_phase
+    - PLV_resp_phase
+
+  excluded_from_confirmatory_physiology_family:
+    - mean_ibi
+
+  dass:
+    - depression_score
+    - anxiety_score
+    - stress_score
+
+refactor_policy:
+  preserve_existing_results: true
+  change_model_specifications: false
+  change_exclusion_decisions: false
+  change_transformations: false
+  change_priors: false
+  change_multiple_testing_family: false
+  note: >
+    Repository cleanup is a structural and documentation refactor.
+    Any result-changing modification requires a separately documented decision.

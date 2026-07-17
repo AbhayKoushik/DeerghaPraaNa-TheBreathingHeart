@@ -1,0 +1,2 @@
+subject_id,domain,analysis_scope,include,reason_code,reason_detail,source_record
+example_subject,physiology,all_physiology,false,incomplete_condition_coverage,Example row only; replace locally with the approved exclusion manifest.,qc_manifest

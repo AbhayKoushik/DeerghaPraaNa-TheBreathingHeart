@@ -1,0 +1,10 @@
+name: deerghapraana-preprocessing
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.9.19
+  - pip=24.0
+  - pip:
+      - -e .[preprocessing,saipai,qc,dev]
