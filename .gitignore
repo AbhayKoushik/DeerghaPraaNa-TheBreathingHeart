@@ -101,3 +101,9 @@ saipai_*.csv
 # Local notebooks and scripts used only for ad hoc verification
 scratch/
 local/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
