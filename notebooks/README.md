@@ -36,3 +36,21 @@ The notebook is provided primarily as an archival and methodological record of t
 The breathing task used visual pacing. The only active audio component was the notification beep played after specified study blocks.
 
 Participant data, private local paths, and automatic session-launch commands are not included in the public notebook.
+## Physiological preprocessing notebooks
+
+- `02_physiological_preprocessing.ipynb` documents the deterministic ECG and
+  respiration pipeline used to generate the phase-level manuscript table.
+- `03_signal_quality_control.ipynb` contains visual inspection and manual
+  R-peak correction tools.
+
+Reusable functions are stored in
+`src/deerghapraana_breathing_heart/`. Participant data and local paths are not
+included in the repository.
+
+## Environment separation
+
+The experiment-acquisition and physiological-preprocessing workflows use
+separate environments. PsychoPy is required only for the Windows acquisition
+notebook and is intentionally excluded from the preprocessing package.
+
+See [`docs/environments.md`](../docs/environments.md).

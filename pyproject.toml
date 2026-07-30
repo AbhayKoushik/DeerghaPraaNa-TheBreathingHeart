@@ -23,7 +23,6 @@ keywords = [
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
     "Natural Language :: English",
     "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.9",
@@ -41,7 +40,7 @@ preprocessing = [
     "joblib>=1.4,<2",
     "matplotlib>=3.9,<4",
     "mne>=1.8,<2",
-    "neurokit2>=0.2.10,<0.3",
+    "neurokit2==0.2.10",
 ]
 saipai = [
     "selenium>=4,<5",
@@ -53,7 +52,6 @@ qc = [
     "plotly>=5.22,<7",
 ]
 experiment = [
-    "psychopy==2024.2.1",
     "pygame==2.6.0",
     "pylsl==1.16.2",
 ]
