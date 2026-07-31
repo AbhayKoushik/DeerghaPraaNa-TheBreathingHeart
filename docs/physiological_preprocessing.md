@@ -4,8 +4,8 @@
 
 The public physiological workflow is divided into:
 
-- `notebooks/02_physiological_preprocessing.ipynb`: deterministic batch processing;
-- `notebooks/03_signal_quality_control.ipynb`: visual review and manual R-peak correction;
+- `notebooks/physiological_preprocessing.ipynb`: deterministic batch processing;
+- `notebooks/signal_quality_control.ipynb`: visual review and manual R-peak correction;
 - `src/deerghapraana_breathing_heart/preprocessing.py`: reusable processing functions;
 - `src/deerghapraana_breathing_heart/quality_control.py`: interactive QC tools;
 - `src/deerghapraana_breathing_heart/saipai.py`: browser adapter and output validation for the external SAI/PAI service.

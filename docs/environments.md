@@ -6,7 +6,7 @@ physiological preprocessing.
 ## Experiment acquisition
 
 The experiment protocol in
-`notebooks/01_experiment_protocol.ipynb` is Windows-specific and requires the
+`notebooks/experiment_protocol.ipynb` is Windows-specific and requires the
 original laboratory acquisition setup:
 
 - PsychoPy;

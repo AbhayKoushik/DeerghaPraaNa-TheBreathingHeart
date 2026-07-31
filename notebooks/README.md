@@ -2,7 +2,7 @@
 
 This directory contains documented notebooks for the DeerghaPraaNa Breathing Heart study.
 
-## `01_experiment_protocol.ipynb`
+## `experiment_protocol.ipynb`
 
 This notebook contains the acquisition and experiment-control code used for the within-subject deep-breathing and active-control sessions.
 
@@ -38,9 +38,9 @@ The breathing task used visual pacing. The only active audio component was the n
 Participant data, private local paths, and automatic session-launch commands are not included in the public notebook.
 ## Physiological preprocessing notebooks
 
-- `02_physiological_preprocessing.ipynb` documents the deterministic ECG and
+- `physiological_preprocessing.ipynb` documents the deterministic ECG and
   respiration pipeline used to generate the phase-level manuscript table.
-- `03_signal_quality_control.ipynb` contains visual inspection and manual
+- `signal_quality_control.ipynb` contains visual inspection and manual
   R-peak correction tools.
 
 Reusable functions are stored in
