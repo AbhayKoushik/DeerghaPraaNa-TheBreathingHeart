@@ -107,3 +107,24 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+
+# Private study data
+data/raw/
+data/private/
+data/processed_private/
+outputs/tmp/
+
+# Behavioural and participant-level data
+**/responses_*.csv
+**/DASS_score.csv
+**/DASS_score_diff.csv
+**/metadata_subject_level_processed.csv
+**/metadata_day_long_processed.csv
+**/*MetaData*.csv
+**/*metadata*.csv
+
+# Identity and linkage files
+**/*participant_key*
+**/*subject_key*
+**/*id_mapping*
+**/*linkage*
