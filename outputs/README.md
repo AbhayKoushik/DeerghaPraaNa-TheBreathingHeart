@@ -1,5 +1,9 @@
-# Outputs directory
+# Generated outputs
 
-Large model objects, logs, and temporary files are generated locally and are
-not committed to Git. Final manuscript figures and result tables may be added
-selectively after the analysis pipeline has been frozen and verified.
+This directory is created and populated automatically by the R analysis pipeline.
+Model objects, diagnostics, intermediate summaries, logs, and intermediate figures
+are local generated artifacts and are not tracked by Git.
+
+Final manuscript figures and tables are written to `manuscript/figures/` and
+`manuscript/tables/`. Set `DEERGHA_OUTPUT_DIR` to store large model objects on an
+external drive without changing the analysis code.
