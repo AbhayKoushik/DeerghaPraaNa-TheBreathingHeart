@@ -1709,6 +1709,123 @@ should_run_variable <- function(out_dir, prefix_base, var_name, var_specs, overw
 }
 
 # Source line 2253: run_model1_auto
+
+# Audit the validated legacy model1 row-selection behaviour.
+# This function records dropped rows but does not alter model data.
+audit_model1_legacy_row_loss <- function(
+    raw_data,
+    transformed_data,
+    var_name,
+    out_dir
+) {
+  raw_model <- make_model1_data(
+    raw_data,
+    var_name
+  ) |>
+    dplyr::mutate(
+      subject = as.character(subject),
+      condition = as.character(condition)
+    )
+
+  transformed_model <- make_model1_data(
+    transformed_data,
+    var_name
+  ) |>
+    dplyr::mutate(
+      subject = as.character(subject),
+      condition = as.character(condition)
+    )
+
+  retained_keys <- transformed_model |>
+    dplyr::distinct(subject, condition)
+
+  dropped <- raw_model |>
+    dplyr::anti_join(
+      retained_keys,
+      by = c("subject", "condition")
+    ) |>
+    dplyr::arrange(subject, condition)
+
+  expected_n <- if (
+    identical(var_name, "RSA_pv_phase_s")
+  ) {
+    2L
+  } else {
+    0L
+  }
+
+  if (nrow(dropped) != expected_n) {
+    stop(
+      "Unexpected model1 transformation row loss for ",
+      var_name,
+      ": observed ",
+      nrow(dropped),
+      ", expected ",
+      expected_n,
+      ".",
+      call. = FALSE
+    )
+  }
+
+  if (
+    identical(var_name, "RSA_pv_phase_s") &&
+    !setequal(
+      as.character(dropped$condition),
+      c("deep", "control")
+    )
+  ) {
+    stop(
+      "Unexpected condition distribution among dropped ",
+      "model1 RSA observations.",
+      call. = FALSE
+    )
+  }
+
+  audit <- dropped |>
+    dplyr::transmute(
+      model_type = "model1",
+      variable = var_name,
+      subject,
+      condition,
+      y_pre_raw = y_pre,
+      y_post_raw = y_post,
+      reason = paste0(
+        "Non-finite value after validated legacy ",
+        "outcome-specific transformation"
+      )
+    )
+
+  if (nrow(audit) > 0) {
+    dir.create(
+      out_dir,
+      recursive = TRUE,
+      showWarnings = FALSE
+    )
+
+    readr::write_csv(
+      audit,
+      file.path(
+        out_dir,
+        paste0(
+          "audit_model1_transformation_rows_",
+          var_name,
+          ".csv"
+        )
+      )
+    )
+
+    message(
+      "Legacy-compatible model1 row loss | ",
+      var_name,
+      " | dropped rows = ",
+      nrow(audit)
+    )
+  }
+
+  invisible(audit)
+}
+
+
 run_model1_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -1729,6 +1846,19 @@ run_model1_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
     message("Model 1 (post-on-pre) [", family_name, "]: ", v)
 
     model_df <- make_model1_data(var_specs[[v]]$data, v)
+    audit_model1_legacy_row_loss(
+      raw_data = get(
+        "dat_rs",
+        envir = .GlobalEnv
+      ),
+      transformed_data = var_specs[[v]]$data,
+      var_name = v,
+      out_dir = file.path(
+        out_dir,
+        "audits"
+      )
+    )
+
     priors <- get_priors_generic("model1", family_name = family_name, prior_setting = prior_setting)
 
     fits[[v]] <- fit_model_by_family(

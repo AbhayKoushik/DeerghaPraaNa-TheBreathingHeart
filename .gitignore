@@ -130,3 +130,7 @@ outputs/tmp/
 **/.DS_Store
 **/__pycache__/
 *.pyc
+
+# Generated R-analysis outputs
+outputs/*
+!outputs/README.md
