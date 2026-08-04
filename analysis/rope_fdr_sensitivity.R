@@ -37,7 +37,7 @@ run_rope_fdr_pipeline <- function(
       }
 
       registry <- model_meta |>
-        dplyr::filter(.data$model_type == model_type)
+        dplyr::filter(.data$model_type == .env$model_type)
       if (nrow(registry) != 1) next
 
       vars_use <- get_vars_for_model(model_type)
