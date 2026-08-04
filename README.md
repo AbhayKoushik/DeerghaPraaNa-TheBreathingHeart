@@ -35,14 +35,14 @@ docs/r_analysis_pipeline.md
 Run the safe, no-sampling validation first:
 
 ```bash
-Rscript --vanilla analysis/validate_pipeline.R
+Rscript analysis/validate_pipeline.R
 ```
 
 To reproduce the complete manuscript analysis, including all prior-sensitivity
 models, ROPE analyses, Bayesian FDR correction, tables, and figures:
 
 ```bash
-Rscript --vanilla analysis/run_all.R
+Rscript analysis/run_all.R
 ```
 
 The complete workflow evaluates 1,455 prior-specific Bayesian fits and may

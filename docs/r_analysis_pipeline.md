@@ -57,7 +57,7 @@ pytest -v
 Then validate the complete R model configuration:
 
 ```bash
-Rscript --vanilla analysis/validate_pipeline.R
+Rscript analysis/validate_pipeline.R
 ```
 
 The R validation command checks:
@@ -88,13 +88,13 @@ R pipeline validation passed:
 Run:
 
 ```bash
-Rscript --vanilla analysis/run_all.R
+Rscript analysis/run_all.R
 ```
 
 On macOS, keep the computer awake during the run with:
 
 ```bash
-caffeinate -dimsu Rscript --vanilla analysis/run_all.R
+caffeinate -dimsu Rscript analysis/run_all.R
 ```
 
 This is the full publication-reproduction workflow. It performs:
