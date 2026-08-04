@@ -5875,6 +5875,60 @@ bayes_fdr_group <- function(
 }
 
 # Source line 6366: run_model_by_type
+
+get_model_domain <- function(model_type) {
+  variables <- get_vars_for_model(model_type)
+
+  if (length(variables) == 0L) {
+    stop(
+      "No variables registered for model type: ",
+      model_type,
+      call. = FALSE
+    )
+  }
+
+  is_hrv <- all(variables %in% model_vars)
+  is_dass <- all(variables %in% model_dass_vars)
+
+  if (is_hrv && !is_dass) {
+    return("hrv")
+  }
+
+  if (is_dass && !is_hrv) {
+    return("dass")
+  }
+
+  stop(
+    "Mixed or unrecognised model domain for ",
+    model_type,
+    ": ",
+    paste(variables, collapse = ", "),
+    call. = FALSE
+  )
+}
+
+get_allowed_priors_for_model <- function(model_type) {
+  switch(
+    get_model_domain(model_type),
+    hrv = c("narrow", "medium", "wide"),
+    dass = c("medium", "wide", "base"),
+    stop(
+      "Unsupported model domain for: ",
+      model_type,
+      call. = FALSE
+    )
+  )
+}
+
+is_valid_model_prior <- function(
+    model_type,
+    prior_setting
+) {
+  prior_setting %in%
+    get_allowed_priors_for_model(model_type)
+}
+
+
 run_model_by_type <- function(model_type, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   vars_use <- get_vars_for_model(model_type)
 

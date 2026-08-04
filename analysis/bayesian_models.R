@@ -49,6 +49,13 @@ run_bayesian_pipeline <- function(
     prior_setting <- prior_name
 
     for (model_type in model_types_to_run) {
+      if (!is_valid_model_prior(
+        model_type = model_type,
+        prior_setting = prior_name
+      )) {
+        next
+      }
+
       registry <- model_meta |>
         dplyr::filter(.data$model_type == model_type)
       if (nrow(registry) != 1) stop("Model registry error for: ", model_type)

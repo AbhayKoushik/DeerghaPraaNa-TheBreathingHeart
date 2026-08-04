@@ -29,6 +29,13 @@ run_rope_fdr_pipeline <- function(
   for (prior_name in priors_to_run) {
 
     for (model_type in model_types_to_run) {
+      if (!is_valid_model_prior(
+        model_type = model_type,
+        prior_setting = prior_name
+      )) {
+        next
+      }
+
       registry <- model_meta |>
         dplyr::filter(.data$model_type == model_type)
       if (nrow(registry) != 1) next
