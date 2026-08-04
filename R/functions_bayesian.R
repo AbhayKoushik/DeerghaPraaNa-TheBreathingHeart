@@ -1826,7 +1826,7 @@ audit_model1_legacy_row_loss <- function(
 }
 
 
-run_model1_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_model1_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   fits <- vector("list", length(vars))
@@ -1925,7 +1925,7 @@ run_model1_deep_only_auto <- function(vars, out_dir, var_specs, overwrite = FALS
 }
 
 # Source line 2340: run_delta_deep_only_auto
-run_delta_deep_only_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_delta_deep_only_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   fits <- vector("list", length(vars))
@@ -1976,7 +1976,7 @@ run_delta_deep_only_auto <- function(vars, out_dir, var_specs, overwrite = FALSE
 }
 
 # Source line 2390: run_deltai_deep_only_auto
-run_deltai_deep_only_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_deltai_deep_only_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   fits <- vector("list", length(vars))
@@ -2030,7 +2030,7 @@ run_delta_deep_only_dass_auto <- function(
     out_dir,
     var_specs,
     overwrite = FALSE
-) {
+, prior_setting) {
 
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -2089,7 +2089,7 @@ run_delta_deep_only_dass_auto <- function(
 }
 
 # Source line 2501: run_delta_control_only_auto
-run_delta_control_only_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_delta_control_only_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   fits <- vector("list", length(vars))
@@ -2138,7 +2138,7 @@ run_delta_control_only_auto <- function(vars, out_dir, var_specs, overwrite = FA
 }
 
 # Source line 2549: run_deltai_control_only_auto
-run_deltai_control_only_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_deltai_control_only_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   fits <- vector("list", length(vars))
@@ -2192,7 +2192,7 @@ run_delta_control_only_dass_auto <- function(
     out_dir,
     var_specs,
     overwrite = FALSE
-) {
+, prior_setting) {
 
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -2251,7 +2251,7 @@ run_delta_control_only_dass_auto <- function(
 }
 
 # Source line 2659: run_model2_auto
-run_model2_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_model2_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   fits <- vector("list", length(vars))
@@ -2298,7 +2298,7 @@ run_hrvbr_delta_auto <- function(
     model_type,
     condition_keep = NULL,
     overwrite = FALSE
-) {
+, prior_setting) {
 
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -2384,7 +2384,7 @@ run_hrvbr_delta_auto <- function(
 }
 
 # Source line 2790: run_delta_auto
-run_delta_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_delta_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   fits <- vector("list", length(vars))
@@ -2432,7 +2432,7 @@ run_delta_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
 }
 
 # Source line 2837: run_deltal_auto
-run_deltal_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_deltal_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
 
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   fits <- vector("list", length(vars))
@@ -2497,7 +2497,7 @@ run_deltal_condition_only_auto <- function(
     model_type,
     condition_keep,
     overwrite = FALSE
-) {
+, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   fits <- vector("list", length(vars))
@@ -2560,7 +2560,7 @@ run_deltal_condition_only_auto <- function(
 }
 
 # Source line 2962: run_delta_2_auto
-run_delta_2_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_delta_2_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   fits <- vector("list", length(vars))
@@ -2608,7 +2608,7 @@ run_delta_2_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
 }
 
 # Source line 3009: run_time2x2_auto
-run_time2x2_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_time2x2_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   fits <- vector("list", length(vars))
@@ -2648,7 +2648,7 @@ run_time2x2_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
 }
 
 # Source line 3048: run_time2x2_2_auto
-run_time2x2_2_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_time2x2_2_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   fits <- vector("list", length(vars))
@@ -2720,7 +2720,7 @@ run_h3_auto <- function(
     prefix_base = NULL,
     h3_post_phase = "rs3",
     overwrite = FALSE
-){
+, prior_setting){
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   fits <- vector("list", length(vars))
@@ -2782,7 +2782,7 @@ run_h3_auto <- function(
 }
 
 # Source line 3179: run_model3_h3a_auto
-run_model3_h3a_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_model3_h3a_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   run_h3_auto(
     vars = vars,
     out_dir = out_dir,
@@ -2793,11 +2793,11 @@ run_model3_h3a_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
     prefix_base = "model3_h3a",
     h3_post_phase = "rs3",
     overwrite = overwrite
-  )
+  , prior_setting = prior_setting)
 }
 
 # Source line 3193: run_model3i_h3a_auto
-run_model3i_h3a_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_model3i_h3a_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   run_h3_auto(
     vars = vars,
     out_dir = out_dir,
@@ -2808,11 +2808,11 @@ run_model3i_h3a_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
     prefix_base = "model3i_h3a",
     h3_post_phase = "rs3",
     overwrite = overwrite
-  )
+  , prior_setting = prior_setting)
 }
 
 # Source line 3207: run_model4_h3b_auto
-run_model4_h3b_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_model4_h3b_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   run_h3_auto(
     vars = vars,
     out_dir = out_dir,
@@ -2823,11 +2823,11 @@ run_model4_h3b_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
     prefix_base = "model4_h3b",
     h3_post_phase = "rs3",
     overwrite = overwrite
-  )
+  , prior_setting = prior_setting)
 }
 
 # Source line 3221: run_model4i_h3b_auto
-run_model4i_h3b_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_model4i_h3b_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   run_h3_auto(
     vars = vars,
     out_dir = out_dir,
@@ -2838,11 +2838,11 @@ run_model4i_h3b_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
     prefix_base = "model4i_h3b",
     h3_post_phase = "rs3",
     overwrite = overwrite
-  )
+  , prior_setting = prior_setting)
 }
 
 # Source line 3235: run_c1a_auto
-run_c1a_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_c1a_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   fits <- vector("list", length(vars))
@@ -2882,7 +2882,7 @@ run_c1a_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
 }
 
 # Source line 3274: run_c1b_auto
-run_c1b_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_c1b_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   fits <- vector("list", length(vars))
@@ -2922,7 +2922,7 @@ run_c1b_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
 }
 
 # Source line 3313: run_c2a_hrv_auto
-run_c2a_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_c2a_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -2970,7 +2970,7 @@ run_c2a_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
 }
 
 # Source line 3360: run_c2b_hrv_auto
-run_c2b_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_c2b_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
 
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   fits <- vector("list", length(vars))
@@ -3024,7 +3024,7 @@ run_c2b_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
 }
 
 # Source line 3413: run_c3a_hrv_auto
-run_c3a_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_c3a_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   fits <- vector("list", length(vars)); names(fits) <- vars
 
@@ -3060,7 +3060,7 @@ run_c3a_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
 }
 
 # Source line 3448: run_c3b_hrv_auto
-run_c3b_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_c3b_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   fits <- vector("list", length(vars)); names(fits) <- vars
 
@@ -3096,7 +3096,7 @@ run_c3b_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
 }
 
 # Source line 3483: run_c3c_hrv_auto
-run_c3c_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_c3c_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   fits <- vector("list", length(vars)); names(fits) <- vars
 
@@ -3132,7 +3132,7 @@ run_c3c_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
 }
 
 # Source line 3518: run_c2a_dass_auto
-run_c2a_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_c2a_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -3180,7 +3180,7 @@ run_c2a_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
 }
 
 # Source line 3565: run_c2b_dass_auto
-run_c2b_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_c2b_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
 
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   fits <- vector("list", length(vars))
@@ -3234,7 +3234,7 @@ run_c2b_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
 }
 
 # Source line 3618: run_c3a_dass_auto
-run_c3a_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_c3a_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   fits <- vector("list", length(vars)); names(fits) <- vars
 
@@ -3270,7 +3270,7 @@ run_c3a_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
 }
 
 # Source line 3653: run_c3b_dass_auto
-run_c3b_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_c3b_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   fits <- vector("list", length(vars)); names(fits) <- vars
 
@@ -3306,7 +3306,7 @@ run_c3b_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
 }
 
 # Source line 3688: run_c3c_dass_auto
-run_c3c_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_c3c_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   fits <- vector("list", length(vars)); names(fits) <- vars
 
@@ -3342,7 +3342,7 @@ run_c3c_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
 }
 
 # Source line 3723: run_model1i_auto
-run_model1i_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_model1i_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   fits <- vector("list", length(vars))
@@ -3382,7 +3382,7 @@ run_model1i_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
 }
 
 # Source line 3762: run_deltai_auto
-run_deltai_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_deltai_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   fits <- vector("list", length(vars))
@@ -3430,7 +3430,7 @@ run_deltai_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
 }
 
 # Source line 3809: run_model1s_auto
-run_model1s_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_model1s_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   fits <- vector("list", length(vars))
@@ -3470,7 +3470,7 @@ run_model1s_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
 }
 
 # Source line 3848: run_deltas_auto
-run_deltas_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
+run_deltas_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   fits <- vector("list", length(vars))
@@ -3525,7 +3525,7 @@ run_delta_condition_only_auto <- function(
     model_type,
     condition_keep,
     overwrite = FALSE
-) {
+, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   fits <- vector("list", length(vars))
@@ -5875,174 +5875,174 @@ bayes_fdr_group <- function(
 }
 
 # Source line 6366: run_model_by_type
-run_model_by_type <- function(model_type, out_dir, var_specs, overwrite = FALSE) {
+run_model_by_type <- function(model_type, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   vars_use <- get_vars_for_model(model_type)
 
   if (model_type == "delta_deep_only") {
-    return(run_delta_deep_only_auto(vars_use, out_dir, var_specs, overwrite))
+    return(run_delta_deep_only_auto(vars_use, out_dir, var_specs, overwrite, prior_setting = prior_setting))
   }
   if (model_type == "delta_deep_only_dass") {
 
-    return(run_delta_deep_only_dass_auto(vars_use, out_dir, var_specs, overwrite))
+    return(run_delta_deep_only_dass_auto(vars_use, out_dir, var_specs, overwrite, prior_setting = prior_setting))
   }
   if (model_type == "deltai_deep_only") {
 
-    return(run_deltai_deep_only_auto(vars_use, out_dir, var_specs, overwrite))
+    return(run_deltai_deep_only_auto(vars_use, out_dir, var_specs, overwrite, prior_setting = prior_setting))
   }
   if (model_type == "deltas_deep_only") {
-    return(run_delta_condition_only_auto(vars_use, out_dir, var_specs, model_type, condition_keep = "deep", overwrite = overwrite))
+    return(run_delta_condition_only_auto(vars_use, out_dir, var_specs, model_type, condition_keep = "deep", overwrite = overwrite, prior_setting = prior_setting))
   }
   if (model_type == "delta_control_only") {
-    return(run_delta_control_only_auto(vars_use, out_dir, var_specs, overwrite))
+    return(run_delta_control_only_auto(vars_use, out_dir, var_specs, overwrite, prior_setting = prior_setting))
   }
   if (model_type == "delta_control_only_dass") {
-    return(run_delta_control_only_dass_auto(vars_use, out_dir, var_specs, overwrite))
+    return(run_delta_control_only_dass_auto(vars_use, out_dir, var_specs, overwrite, prior_setting = prior_setting))
   }
   if (model_type == "deltai_control_only") {
-    return(run_deltai_control_only_auto(vars_use, out_dir, var_specs, overwrite))
+    return(run_deltai_control_only_auto(vars_use, out_dir, var_specs, overwrite, prior_setting = prior_setting))
   }
   if (model_type == "deltas_control_only") {
-    return(run_delta_condition_only_auto(vars_use, out_dir, var_specs, model_type, condition_keep = "control", overwrite = overwrite))
+    return(run_delta_condition_only_auto(vars_use, out_dir, var_specs, model_type, condition_keep = "control", overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "deltal") {
-    return(run_deltal_auto(vars_use,out_dir,var_specs,overwrite))
+    return(run_deltal_auto(vars_use,out_dir,var_specs,overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "deltal_deep_only") {
-    return(run_deltal_condition_only_auto(vars_use,out_dir,var_specs,model_type,condition_keep = "deep",overwrite = overwrite))
+    return(run_deltal_condition_only_auto(vars_use,out_dir,var_specs,model_type,condition_keep = "deep",overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "deltal_control_only") {
-    return(run_deltal_condition_only_auto(vars_use,out_dir,var_specs,model_type,condition_keep = "control",overwrite = overwrite))
+    return(run_deltal_condition_only_auto(vars_use,out_dir,var_specs,model_type,condition_keep = "control",overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "delta_hrvbr_deep_only") {
-    return(run_hrvbr_delta_auto(vars_use, out_dir, var_specs, model_type, condition_keep = "deep", overwrite = overwrite))
+    return(run_hrvbr_delta_auto(vars_use, out_dir, var_specs, model_type, condition_keep = "deep", overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "delta_hrvbr_control_only") {
-    return(run_hrvbr_delta_auto(vars_use, out_dir, var_specs, model_type, condition_keep = "control", overwrite = overwrite))
+    return(run_hrvbr_delta_auto(vars_use, out_dir, var_specs, model_type, condition_keep = "control", overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "deltai_hrvbr_deep_only") {
-    return(run_hrvbr_delta_auto(vars_use, out_dir, var_specs, model_type, condition_keep = "deep", overwrite = overwrite))
+    return(run_hrvbr_delta_auto(vars_use, out_dir, var_specs, model_type, condition_keep = "deep", overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "deltai_hrvbr_control_only") {
-    return(run_hrvbr_delta_auto(vars_use, out_dir, var_specs, model_type, condition_keep = "control", overwrite = overwrite))
+    return(run_hrvbr_delta_auto(vars_use, out_dir, var_specs, model_type, condition_keep = "control", overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "deltas_hrvbr_deep_only") {
-    return(run_hrvbr_delta_auto(vars_use, out_dir, var_specs, model_type, condition_keep = "deep", overwrite = overwrite))
+    return(run_hrvbr_delta_auto(vars_use, out_dir, var_specs, model_type, condition_keep = "deep", overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "deltas_hrvbr_control_only") {
-    return(run_hrvbr_delta_auto(vars_use, out_dir, var_specs, model_type, condition_keep = "control", overwrite = overwrite))
+    return(run_hrvbr_delta_auto(vars_use, out_dir, var_specs, model_type, condition_keep = "control", overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "deltai_hrvbr") {
-    return(run_hrvbr_delta_auto(vars_use, out_dir, var_specs, model_type, condition_keep = NULL, overwrite = overwrite))
+    return(run_hrvbr_delta_auto(vars_use, out_dir, var_specs, model_type, condition_keep = NULL, overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "delta_hrvbr") {
-    return(run_hrvbr_delta_auto(vars_use, out_dir, var_specs, model_type, condition_keep = NULL, overwrite = overwrite))
+    return(run_hrvbr_delta_auto(vars_use, out_dir, var_specs, model_type, condition_keep = NULL, overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "model1") {
-    return(run_model1_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_model1_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
   if (model_type == "model2") {
-    return(run_model2_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_model2_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
   if (model_type == "delta") {
-    return(run_delta_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_delta_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
   if (model_type == "model1i") {
-    return(run_model1i_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_model1i_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
   if (model_type == "deltai") {
-    return(run_deltai_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_deltai_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
   if (model_type == "model1s") {
-    return(run_model1s_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_model1s_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
   if (model_type == "deltas") {
-    return(run_deltas_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_deltas_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "delta_2") {
-    return(run_delta_2_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_delta_2_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "time2x2") {
-    return(run_time2x2_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_time2x2_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "time2x2_2") {
-    return(run_time2x2_2_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_time2x2_2_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "model3_h3a") {
-    return(run_model3_h3a_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_model3_h3a_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "model3i_h3a") {
-    return(run_model3i_h3a_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_model3i_h3a_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "model4_h3b") {
-    return(run_model4_h3b_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_model4_h3b_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "model4i_h3b") {
-    return(run_model4i_h3b_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_model4i_h3b_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "c1a") {
-    return(run_c1a_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_c1a_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "c1b") {
-    return(run_c1b_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_c1b_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
   if (model_type == "c2a_hrv") {
-    return(run_c2a_hrv_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_c2a_hrv_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
   if (model_type == "c2a_dass") {
-    return(run_c2a_dass_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_c2a_dass_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "c2b_hrv") {
-    return(run_c2b_hrv_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_c2b_hrv_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "c2b_dass") {
-    return(run_c2b_dass_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_c2b_dass_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "c3a_hrv") {
-    return(run_c3a_hrv_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_c3a_hrv_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "c3b_hrv") {
-    return(run_c3b_hrv_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_c3b_hrv_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "c3c_hrv") {
-    return(run_c3c_hrv_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_c3c_hrv_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "c3a_dass") {
-    return(run_c3a_dass_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_c3a_dass_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "c3b_dass") {
-    return(run_c3b_dass_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_c3b_dass_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
 
   if (model_type == "c3c_dass") {
-    return(run_c3c_dass_auto(vars_use, out_dir, var_specs, overwrite = overwrite))
+    return(run_c3c_dass_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
   stop("Unsupported model_type: ", model_type)
 }

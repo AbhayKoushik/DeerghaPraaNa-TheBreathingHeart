@@ -46,7 +46,7 @@ run_bayesian_pipeline <- function(
   sensitivity_rows <- list()
 
   for (prior_name in priors_to_run) {
-    prior_setting <<- prior_name
+    prior_setting <- prior_name
 
     for (model_type in model_types_to_run) {
       registry <- model_meta |>
@@ -79,7 +79,7 @@ run_bayesian_pipeline <- function(
         var_specs = var_specs_use,
         overwrite = overwrite
       )) {
-        run_model_by_type(model_type, out_dir, var_specs_use, overwrite = overwrite)
+        run_model_by_type(model_type, out_dir, var_specs_use, overwrite = overwrite, prior_setting = prior_setting)
       }
 
       all_fixef <- collect_fixef_mixed_family(

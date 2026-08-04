@@ -27,7 +27,6 @@ run_rope_fdr_pipeline <- function(
   fdr_rows <- list()
 
   for (prior_name in priors_to_run) {
-    prior_setting <<- prior_name
 
     for (model_type in model_types_to_run) {
       registry <- model_meta |>
