@@ -20,7 +20,7 @@ The notebooks are organised by function. The recommended workflow is:
    Optionally rebuilds analysis-ready questionnaire scores and participant
    metadata from authorised raw exports.
 
-The manuscript analyses use the anonymised, analysis-ready files directly.
+The manuscript analyses use the pseudonymised, analysis-ready files directly.
 The behavioural preparation notebook is therefore not required unless those
 processed files are being reconstructed from the source questionnaire exports.
 
