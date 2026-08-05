@@ -44,7 +44,7 @@ output_dir <- Sys.getenv(
 manuscript_dir <- file.path(project_root, "manuscript")
 
 analysis_paths <- list(
-  physiology = file.path(data_dir, "DeerghaPraaNa_phase_hrv_resp_summmary.csv"),
+  physiology = file.path(data_dir, "DeerghaPraaNa_phase_hrv_resp_summary.csv"),
   dass = Sys.getenv(
     "DEERGHAPRAANA_DASS_FILE",
     unset = file.path(data_dir, "DASS_score.csv")

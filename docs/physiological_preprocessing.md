@@ -26,7 +26,7 @@ The public physiological workflow is divided into:
 12. Merge SAI/PAI values with corrected R-peaks.
 13. Label corrected peaks by respiratory cycle and phase.
 14. Compute conventional HRV and respiration-linked HRV.
-15. Write `DeerghaPraaNa_phase_hrv_resp_summmary.csv`.
+15. Write `DeerghaPraaNa_phase_hrv_resp_summary.csv`.
 
 ## R-peak QC provenance
 

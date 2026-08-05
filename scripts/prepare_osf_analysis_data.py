@@ -624,7 +624,7 @@ else:
 written_files = [
     write_csv(
         physiology_public,
-        "DeerghaPraaNa_phase_hrv_resp_summmary.csv",
+        "DeerghaPraaNa_phase_hrv_resp_summary.csv",
     ),
     write_csv(
         dass_public,
@@ -797,7 +797,7 @@ included in this package and must remain within the responsible institution.
 
 ## Files
 
-- `DeerghaPraaNa_phase_hrv_resp_summmary.csv`: phase-level derived HRV and
+- `DeerghaPraaNa_phase_hrv_resp_summary.csv`: phase-level derived HRV and
   respiration outcomes.
 - `DASS_score.csv`: condition- and time-specific DASS-21 scale scores.
 - `metadata_subject_level_processed.csv`: Age, Sex, BMI and condition-order

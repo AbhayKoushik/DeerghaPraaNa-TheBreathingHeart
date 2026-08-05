@@ -31,7 +31,7 @@ source("R/data_loading.R")
 release_paths <- list(
   physiology = file.path(
     release_dir,
-    "DeerghaPraaNa_phase_hrv_resp_summmary.csv"
+    "DeerghaPraaNa_phase_hrv_resp_summary.csv"
   ),
   dass = file.path(
     release_dir,

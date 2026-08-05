@@ -34,7 +34,7 @@ Review the copied file before running the analysis. The local
 Place these anonymised files in `data/processed/`:
 
 ```text
-DeerghaPraaNa_phase_hrv_resp_summmary.csv
+DeerghaPraaNa_phase_hrv_resp_summary.csv
 DASS_score.csv
 metadata_subject_level_processed.csv
 metadata_day_long_processed.csv
