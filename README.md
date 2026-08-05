@@ -20,6 +20,31 @@ The notebooks are organised by function. The recommended workflow is:
    Optionally rebuilds analysis-ready questionnaire scores and participant
    metadata from authorised raw exports.
 
-The manuscript analyses use the anonymised, analysis-ready files directly.
+The manuscript analyses use the pseudonymised, analysis-ready files directly.
 The behavioural preparation notebook is therefore not required unless those
 processed files are being reconstructed from the source questionnaire exports.
+
+## Reproduce the R analysis
+
+The complete R analysis workflow is documented in:
+
+```text
+docs/r_analysis_pipeline.md
+```
+
+Run the safe, no-sampling validation first:
+
+```bash
+Rscript analysis/validate_pipeline.R
+```
+
+To reproduce the complete manuscript analysis, including all prior-sensitivity
+models, ROPE analyses, Bayesian FDR correction, tables, and figures:
+
+```bash
+Rscript analysis/run_all.R
+```
+
+The complete workflow evaluates 1,455 prior-specific Bayesian fits and may
+require many hours. Completed model files are reused when overwrite settings
+remain disabled.

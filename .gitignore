@@ -103,10 +103,7 @@ scratch/
 local/
 
 # Python bytecode and caches
-__pycache__/
-*.py[cod]
 *$py.class
-.pytest_cache/
 
 # Private study data
 data/raw/
@@ -128,3 +125,16 @@ outputs/tmp/
 **/*subject_key*
 **/*id_mapping*
 **/*linkage*
+
+# Local system and Python cache files
+**/.DS_Store
+**/__pycache__/
+*.pyc
+
+# Generated R-analysis outputs
+outputs/*
+!outputs/README.md
+
+# Analysis data downloaded from the immutable OSF release
+/data/processed/*
+!/data/processed/.gitkeep
