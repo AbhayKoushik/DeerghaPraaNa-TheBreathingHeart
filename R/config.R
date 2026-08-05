@@ -51,7 +51,7 @@ analysis_paths <- list(
   ),
   metadata_subject = file.path(data_dir, "metadata_subject_level_processed.csv"),
   metadata_day = file.path(data_dir, "metadata_day_long_processed.csv"),
-  exclusions = file.path(project_root, "config", "exclusions.csv")
+  exclusions = file.path(data_dir, "exclusions.csv")
 )
 
 output_paths <- list(

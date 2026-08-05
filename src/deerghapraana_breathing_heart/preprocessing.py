@@ -3886,7 +3886,7 @@ def append_resp_metrics_to_phase_hrv_summary(
     out_path : str or None
         Output CSV path.
         If None, saves next to input summary as:
-          DeerghaPraaNa_phase_hrv_resp_summmary.csv
+          DeerghaPraaNa_phase_hrv_resp_summary.csv
     """
     summary_df = pd.read_csv(phase_hrv_summary_csv).copy()
 
@@ -3946,7 +3946,7 @@ def append_resp_metrics_to_phase_hrv_summary(
     if out_path is None:
         out_path = os.path.join(
             resp_metrics_dir,
-            "DeerghaPraaNa_phase_hrv_resp_summmary.csv",
+            "DeerghaPraaNa_phase_hrv_resp_summary.csv",
         )
 
     merged.to_csv(out_path, index=False)
