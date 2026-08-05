@@ -833,8 +833,40 @@ clean_group <- function(x) {
 
 # Source line 1224: clean_subject_id
 clean_subject_id <- function(x) {
-  as.character(as.integer(as.character(x)))
+  value <- trimws(as.character(x))
+
+  missing_value <- (
+    is.na(value) |
+      value == "" |
+      tolower(value) %in% c(
+        "na",
+        "nan",
+        "none",
+        "null"
+      )
+  )
+
+  value[missing_value] <- NA_character_
+
+  numeric_like <- (
+    !is.na(value) &
+      grepl(
+        "^[0-9]+(?:\\.0+)?$",
+        value
+      )
+  )
+
+  value[numeric_like] <- as.character(
+    as.integer(
+      as.numeric(
+        value[numeric_like]
+      )
+    )
+  )
+
+  value
 }
+
 
 # Source line 1228: clean_gender
 clean_gender <- function(x) {
