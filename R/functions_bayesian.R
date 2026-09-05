@@ -5450,7 +5450,7 @@ interpret_fit <- function(
     bayestestR::describe_posterior(
       fit,
       effects = "fixed",
-      centrality = "mode",
+      centrality = "MAP", # mode
       ci_method = "hdi",
       test = "all",
       rope_range = rope_range
@@ -5464,6 +5464,11 @@ interpret_fit <- function(
   if (is.null(dp)) return(NULL)
 
   dp <- as.data.frame(dp)
+
+  # Retain the existing output-column name used throughout the pipeline.
+  if ("MAP" %in% names(dp)) {
+    names(dp)[names(dp) == "MAP"] <- "Mode"
+  }
 
   if (!"Parameter" %in% names(dp)) {
     stop("describe_posterior output has no Parameter column.")
