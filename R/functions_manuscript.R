@@ -6,7 +6,6 @@
 # docs/refactor_audit.md. Generated code contains no local paths.
 # ============================================================
 
-# Source line 8500: get_if_exists
 get_if_exists <- function(obj_name) {
   if (exists(obj_name, envir = .GlobalEnv)) {
     get(obj_name, envir = .GlobalEnv)
@@ -15,12 +14,10 @@ get_if_exists <- function(obj_name) {
   }
 }
 
-# Source line 8558: clean_subject
 clean_subject <- function(x) {
   as.character(as.integer(as.character(x)))
 }
 
-# Source line 8562: fmt_mean_sd_range
 fmt_mean_sd_range <- function(x, digits = 1) {
   x <- suppressWarnings(as.numeric(x))
   x <- x[is.finite(x)]
@@ -39,7 +36,6 @@ fmt_mean_sd_range <- function(x, digits = 1) {
   )
 }
 
-# Source line 8580: fmt_sex
 fmt_sex <- function(x) {
   x <- tolower(trimws(as.character(x)))
 
@@ -56,7 +52,6 @@ fmt_sex <- function(x) {
   out
 }
 
-# Source line 8596: fmt_order
 fmt_order <- function(x) {
   x <- as.character(x)
 
@@ -76,7 +71,6 @@ fmt_order <- function(x) {
   out
 }
 
-# Source line 8647: summarise_sample_row
 summarise_sample_row <- function(sample_name, subject_ids, exclusion_notes) {
 
   subject_ids <- clean_subject(subject_ids)
@@ -95,7 +89,6 @@ summarise_sample_row <- function(sample_name, subject_ids, exclusion_notes) {
   )
 }
 
-# Source line 9114: get_global_if_exists
 get_global_if_exists <- function(name) {
   if (exists(name, envir = .GlobalEnv, inherits = FALSE)) {
     get(name, envir = .GlobalEnv, inherits = FALSE)
@@ -104,12 +97,10 @@ get_global_if_exists <- function(name) {
   }
 }
 
-# Source line 9129: %||%
 `%||%` <- function(x, y) {
   if (is.null(x)) y else x
 }
 
-# Source line 9133: p_to_star
 p_to_star <- function(p) {
   dplyr::case_when(
     is.na(p) ~ "",
@@ -121,13 +112,11 @@ p_to_star <- function(p) {
   )
 }
 
-# Source line 9144: fmt_p
 fmt_p <- function(p) {
   if (length(p) == 0 || is.na(p)) return("NA")
   format.pval(p, digits = 2, eps = 1e-4)
 }
 
-# Source line 9149: safe_file_key
 safe_file_key <- function(x) {
   x <- paste(x, collapse = "_")
   x <- gsub("[^A-Za-z0-9]+", "_", x)
@@ -135,7 +124,6 @@ safe_file_key <- function(x) {
   gsub("^_|_$", "", x)
 }
 
-# Source line 9156: get_var_label_safe
 get_var_label_safe <- function(var) {
   if (exists("get_fig_label", mode = "function")) {
     return(get_fig_label(var))
@@ -145,7 +133,6 @@ get_var_label_safe <- function(var) {
   paste0(toupper(substr(lab, 1, 1)), substr(lab, 2, nchar(lab)))
 }
 
-# Source line 9165: normalise_condition
 normalise_condition <- function(x) {
   y <- tolower(trimws(as.character(x)))
 
@@ -173,7 +160,6 @@ normalise_condition <- function(x) {
   )
 }
 
-# Source line 9192: infer_condition_from_model
 infer_condition_from_model <- function(model_name) {
   model_name <- tolower(model_name)
 
@@ -183,7 +169,6 @@ infer_condition_from_model <- function(model_name) {
   NULL
 }
 
-# Source line 9201: infer_parameter_from_model
 infer_parameter_from_model <- function(
     model_name,
     mode = c("comparative_delta", "within_phase"),
@@ -220,7 +205,6 @@ infer_parameter_from_model <- function(
   "Intercept"
 }
 
-# Source line 9237: find_draw_column
 find_draw_column <- function(draw_names, parameter) {
 
   parameter <- as.character(parameter)
@@ -282,7 +266,6 @@ find_draw_column <- function(draw_names, parameter) {
   )
 }
 
-# Source line 9298: resolve_model_files
 resolve_model_files <- function(
     model_name,
     variable,
@@ -381,7 +364,6 @@ resolve_model_files <- function(
   )
 }
 
-# Source line 9391: extract_rope_row
 extract_rope_row <- function(
     tbl,
     model_name,
@@ -425,7 +407,6 @@ extract_rope_row <- function(
   out %>% slice(1)
 }
 
-# Source line 9434: first_num
 first_num <- function(row, cols) {
   if (is.null(row) || nrow(row) == 0) return(NA_real_)
 
@@ -439,7 +420,6 @@ first_num <- function(row, cols) {
   NA_real_
 }
 
-# Source line 9447: first_chr
 first_chr <- function(row, cols) {
   if (is.null(row) || nrow(row) == 0) return(NA_character_)
 
@@ -453,7 +433,6 @@ first_chr <- function(row, cols) {
   NA_character_
 }
 
-# Source line 9460: format_rope_note
 format_rope_note <- function(rope_row, fdr_row) {
   rope_pct <- first_num(rope_row, c("ROPE_Percentage", "p_ROPE"))
   bf_val <- first_num(rope_row, c("bayes_factor", "bf_against_null", "BF10"))
@@ -480,7 +459,6 @@ format_rope_note <- function(rope_row, fdr_row) {
   paste(parts, collapse = " | ")
 }
 
-# Source line 9490: prepare_phase_observed_df
 prepare_phase_observed_df <- function(
     dat_df,
     variable,
@@ -554,7 +532,6 @@ prepare_phase_observed_df <- function(
     )
 }
 
-# Source line 9567: make_rope_density_panel
 make_rope_density_panel <- function(
     fit,
     parameter,
@@ -662,7 +639,6 @@ make_rope_density_panel <- function(
     )
 }
 
-# Source line 9678: make_comparative_delta_panel
 make_comparative_delta_panel <- function(
     obs_df,
     variable,
@@ -882,7 +858,6 @@ make_comparative_delta_panel <- function(
   list(plot = p, results = results)
 }
 
-# Source line 9902: make_within_phase_panel
 make_within_phase_panel <- function(
     obs_df,
     variable,
@@ -1068,7 +1043,6 @@ make_within_phase_panel <- function(
   list(plot = p, results = results)
 }
 
-# Source line 10091: save_pub_rope_violin
 save_pub_rope_violin <- function(
     model_name,
     dat_df,
@@ -1350,7 +1324,6 @@ save_pub_rope_violin <- function(
   )
 }
 
-# Source line 10376: save_pub_rope_violin_batch
 save_pub_rope_violin_batch <- function(
     variables,
     ...
@@ -1369,7 +1342,6 @@ save_pub_rope_violin_batch <- function(
   )
 }
 
-# Source line 10638: auto_rope_panel_spec
 auto_rope_panel_spec <- function(
     rope_summary_table,
     rope_fdr_table,
@@ -1508,7 +1480,6 @@ auto_rope_panel_spec <- function(
     )
 }
 
-# Source line 10780: find_saved_rope_png
 find_saved_rope_png <- function(
     fig_dir,
     model_name,
@@ -1588,7 +1559,6 @@ find_saved_rope_png <- function(
   hit[which.max(file.info(hit)$mtime)]
 }
 
-# Source line 10863: img_cell
 img_cell <- function(
     path,
     w = 1800,
@@ -1620,7 +1590,6 @@ img_cell <- function(
     )
 }
 
-# Source line 10894: heading_img
 heading_img <- function(text, width, height = 220, size = 120, color = "black" ,bg = "white",left_pad=30) {
   magick::image_blank(
     width = width,
@@ -1637,7 +1606,6 @@ heading_img <- function(text, width, height = 220, size = 120, color = "black" ,
     )
 }
 
-# Source line 10910: section_grid
 section_grid <- function(
     paths,
     heading,
@@ -1686,7 +1654,6 @@ section_grid <- function(
   magick::image_append(magick::image_join(list(head, grid)), stack = TRUE)
 }
 
-# Source line 10958: make_shared_x_legend
 make_shared_x_legend <- function(
     width,
     mode,
@@ -1775,7 +1742,6 @@ make_shared_x_legend <- function(
   )
 }
 
-# Source line 11050: save_auto_rope_panel
 save_auto_rope_panel <- function(
     fig_dir,
     out_file,
@@ -2394,7 +2360,6 @@ save_auto_rope_panel <- function(
   )
 }
 
-# Source line 11965: get_fixed_effect_params_from_fit
 get_fixed_effect_params_from_fit <- function(fit) {
   posterior::as_draws_df(fit) %>%
     as.data.frame() %>%
@@ -2403,7 +2368,6 @@ get_fixed_effect_params_from_fit <- function(fit) {
     strip_b_parameter()
 }
 
-# Source line 11973: should_compute_allcoef_rope_for_variable
 should_compute_allcoef_rope_for_variable <- function(
     existing_tbl,
     model_type,
@@ -2437,7 +2401,6 @@ should_compute_allcoef_rope_for_variable <- function(
   nrow(missing_rows) > 0
 }
 
-# Source line 12006: run_model_specific_allcoef_rope_tables
 run_model_specific_allcoef_rope_tables <- function(
     model_types_to_process = model_types,
     prior_settings_to_process = prior_settings,
@@ -2652,7 +2615,6 @@ run_model_specific_allcoef_rope_tables <- function(
   invisible(TRUE)
 }
 
-# Source line 12224: check_model_data_by_variable
 check_model_data_by_variable <- function(model_data, outcome_var) {
 
   model_data %>%
@@ -2667,7 +2629,6 @@ check_model_data_by_variable <- function(model_data, outcome_var) {
     arrange(n_conditions_with_valid_outcome, as.integer(subject_clean))
 }
 
-# Source line 12307: write_csv_safe
 write_csv_safe <- function(x, path) {
   if (exists("safe_write_csv")) {
     safe_write_csv(x, path)
@@ -2676,7 +2637,6 @@ write_csv_safe <- function(x, path) {
   }
 }
 
-# Source line 12318: safe_cor_test
 safe_cor_test <- function(x, y, method = "pearson") {
   x <- suppressWarnings(as.numeric(x))
   y <- suppressWarnings(as.numeric(y))
@@ -2706,7 +2666,6 @@ safe_cor_test <- function(x, y, method = "pearson") {
   )
 }
 
-# Source line 12351: build_prepost_wide
 build_prepost_wide <- function(dat_proc, var_name) {
 
   time_col <- find_prepost_col(dat_proc)
@@ -2737,7 +2696,6 @@ build_prepost_wide <- function(dat_proc, var_name) {
     )
 }
 
-# Source line 12387: condition_to_group
 condition_to_group <- function(x) {
   x <- str_trim(str_to_lower(as.character(x)))
   case_when(
@@ -2747,7 +2705,6 @@ condition_to_group <- function(x) {
   )
 }
 
-# Source line 12409: add_day_index
 add_day_index <- function(wide_dat) {
   wide_dat %>%
     mutate(
@@ -2760,7 +2717,6 @@ add_day_index <- function(wide_dat) {
     )
 }
 
-# Source line 12425: summarise_dass_zero_change
 summarise_dass_zero_change <- function(dat_proc, dass_vars) {
 
   map_dfr(dass_vars, function(v) {
@@ -2808,7 +2764,6 @@ summarise_dass_zero_change <- function(dat_proc, dass_vars) {
     )
 }
 
-# Source line 12481: reliability_within_day
 reliability_within_day <- function(dat_proc, vars, measure_family = "DASS", method = "pearson") {
 
   map_dfr(vars, function(v) {
@@ -2828,7 +2783,6 @@ reliability_within_day <- function(dat_proc, vars, measure_family = "DASS", meth
     select(measure_family, variable, reliability_type, x, y, n, r, p, conf_low, conf_high, method)
 }
 
-# Source line 12504: reliability_within_day_by_condition
 reliability_within_day_by_condition <- function(dat_proc, vars, measure_family = "DASS", method = "pearson") {
 
   map_dfr(vars, function(v) {
@@ -2851,7 +2805,6 @@ reliability_within_day_by_condition <- function(dat_proc, vars, measure_family =
     select(measure_family, variable, condition, reliability_type, x, y, n, r, p, conf_low, conf_high, method)
 }
 
-# Source line 12536: reliability_between_days
 reliability_between_days <- function(dat_proc, vars, measure_family = "DASS", method = "pearson") {
 
   map_dfr(vars, function(v) {
@@ -2918,7 +2871,6 @@ reliability_between_days <- function(dat_proc, vars, measure_family = "DASS", me
     )
 }
 
-# Source line 12604: make_reliability_table
 make_reliability_table <- function(dat_proc, vars, measure_family, method = "pearson") {
 
   bind_rows(

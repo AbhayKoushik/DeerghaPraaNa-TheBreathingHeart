@@ -90,6 +90,7 @@ run_rope_fdr_pipeline <- function(
             prior = prior_name,
             variable = variable,
             family = family_name,
+            param = strip_b_parameter(hypothesis_parameter),
             .before = 1
           )
       }
@@ -98,18 +99,33 @@ run_rope_fdr_pipeline <- function(
       if (nrow(model_rope) == 0) next
       rope_rows[[paste(model_type, prior_name, sep = "__")]] <- model_rope
 
-      target_for_fdr <- model_rope |>
-        dplyr::filter(
-          strip_b_parameter(hypothesis_parameter) == strip_b_parameter(registry$target_term[[1]])
-        )
+      # Apply FDR separately within each coefficient across outcomes.
+      # This retains every coefficient required by Supplementary Data 1.
+      fdr <- purrr::map_dfr(
+        sort(unique(model_rope$hypothesis_parameter)),
+        function(term_i) {
+          fdr_result <- bayes_fdr_group(
+            model_rope,
+            coef = term_i,
+            coef_col = "hypothesis_parameter",
+            q = bayes_fdr_q,
+            lfdr_col = "ROPE_Percentage",
+            exclude_intercept = FALSE
+          )
 
-      fdr <- bayes_fdr_group(
-        target_for_fdr,
-        coef = registry$target_term[[1]],
-        coef_col = "hypothesis_parameter",
-        q = bayes_fdr_q,
-        lfdr_col = "ROPE_Percentage"
-      )$results
+          fdr_result$results |>
+            dplyr::mutate(
+              fdr_scope = "within_coefficient_across_variables",
+              fdr_coefficient = term_i,
+              bayes_fdr_q = fdr_result$q,
+              bayes_fdr_n_tested = fdr_result$n_tested,
+              bayes_fdr_n_discoveries = fdr_result$n_discoveries,
+              bayes_fdr_lfdr_cutoff = fdr_result$lfdr_cutoff
+            )
+        }
+      )
+
+
       fdr_rows[[paste(model_type, prior_name, sep = "__")]] <- fdr
     }
   }

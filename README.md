@@ -45,6 +45,6 @@ models, ROPE analyses, Bayesian FDR correction, tables, and figures:
 Rscript analysis/run_all.R
 ```
 
-The complete workflow evaluates 1,455 prior-specific Bayesian fits and may
+The complete workflow evaluates 1,494 prior-specific Bayesian fits and may
 require many hours. Completed model files are reused when overwrite settings
 remain disabled.

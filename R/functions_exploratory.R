@@ -6,7 +6,6 @@
 # docs/refactor_audit.md. Generated code contains no local paths.
 # ============================================================
 
-# Source line 18075: plot_variable_histograms
 plot_variable_histograms <- function(
     df,
     vars,
@@ -47,7 +46,6 @@ plot_variable_histograms <- function(
   }
 }
 
-# Source line 18115: plot_variable_histograms_panel
 plot_variable_histograms_panel <- function(
     df,
     vars,
@@ -96,7 +94,6 @@ plot_variable_histograms_panel <- function(
   invisible(NULL)
 }
 
-# Source line 18166: plot_distributions
 plot_distributions <- function(df, plot_vars, vis_path, plot_factors = FALSE, plot_width = 8, plot_height = 6,
                                show_plots = FALSE, save_plots = TRUE, plot_format = "svg",
                                fill_color = "gray", show_title = TRUE, title_string = "", units_string = "", dpi = 150) {
@@ -164,7 +161,6 @@ plot_distributions <- function(df, plot_vars, vis_path, plot_factors = FALSE, pl
   invisible(p)
 }
 
-# Source line 18236: suggest_brms_family
 suggest_brms_family <- function(variable,
                                 output_results = FALSE,
                                 limit_student_df = FALSE,
@@ -373,7 +369,6 @@ suggest_brms_family <- function(variable,
   }
 }
 
-# Source line 18454: corr_and_plot_safe
 corr_and_plot_safe <- function(df, cols, method = "spearman", min_complete = 3) {
 
   cols <- cols[cols %in% names(df)]
@@ -418,7 +413,6 @@ corr_and_plot_safe <- function(df, cols, method = "spearman", min_complete = 3) 
   return(list(correlation_matrix = cor_df, plot = p))
 }
 
-# Source line 18501: make_variable_distribution_summary
 make_variable_distribution_summary <- function(
     df,
     vars,

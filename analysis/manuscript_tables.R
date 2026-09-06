@@ -86,5 +86,255 @@ for (source_name in names(summary_files)) {
   }
 }
 
+# Build the complete Bayesian ROPE/FDR supplementary table.
+fdr_source_path <- file.path(
+  output_paths$summaries,
+  "rope_bayesian_fdr_table_long_auto_family.csv"
+)
+
+if (!file.exists(fdr_source_path)) {
+  stop(
+    "Missing ROPE/FDR source table: ",
+    fdr_source_path,
+    call. = FALSE
+  )
+}
+
+reported_models <- c(
+  "model1",
+  "model2",
+  "model1i",
+  "delta",
+  "delta_2",
+  "delta_deep_only",
+  "delta_control_only",
+  "delta_deep_only_dass",
+  "delta_control_only_dass",
+  "deltal",
+  "deltas",
+  "deltal_deep_only",
+  "deltal_control_only",
+  "deltas_deep_only",
+  "deltas_control_only",
+  "delta_hrvbr",
+  "delta_hrvbr_deep_only",
+  "delta_hrvbr_control_only",
+  "deltai_hrvbr",
+  "deltai_hrvbr_deep_only",
+  "deltai_hrvbr_control_only",
+  "deltas_hrvbr_deep_only",
+  "deltas_hrvbr_control_only",
+  "model3_h3a",
+  "model4_h3b",
+  "c1a",
+  "c2a_hrv",
+  "c2a_dass",
+  "c3a_hrv",
+  "c3a_dass",
+  "c3b_hrv",
+  "c3b_dass",
+  "c3c_hrv",
+  "c3c_dass",
+  "time2x4"
+)
+
+dass_models <- c(
+  "model2",
+  "delta_2",
+  "delta_deep_only_dass",
+  "delta_control_only_dass",
+  "c2a_dass",
+  "c3a_dass",
+  "c3b_dass",
+  "c3c_dass"
+)
+
+fdr_source <- readr::read_csv(
+  fdr_source_path,
+  show_col_types = FALSE
+)
+
+required_source_columns <- c(
+  "model",
+  "family",
+  "prior",
+  "prior_info",
+  "variable",
+  "param",
+  "Mode",
+  "CI",
+  "CI_low",
+  "CI_high",
+  "bf_against_null",
+  "bf_for_null",
+  "ROPE_Percentage",
+  "rope_inside",
+  "rope_decision",
+  "bayes_fdr_q",
+  "bayes_fdr_n_tested",
+  "bayes_fdr_n_discoveries",
+  "discover",
+  "Rhat.y",
+  "Bulk_ESS",
+  "Tail_ESS",
+  "fdr_scope"
+)
+
+missing_source_columns <- setdiff(
+  required_source_columns,
+  names(fdr_source)
+)
+
+if (length(missing_source_columns) > 0L) {
+  stop(
+    "ROPE/FDR source table is missing: ",
+    paste(missing_source_columns, collapse = ", "),
+    call. = FALSE
+  )
+}
+
+supplementary_data_1 <- fdr_source |>
+  dplyr::mutate(
+    prior_clean = tolower(as.character(prior)),
+    outcome_family_clean = dplyr::if_else(
+      model %in% dass_models,
+      "dass",
+      "hrv"
+    )
+  ) |>
+  dplyr::filter(
+    model %in% reported_models,
+    (
+      outcome_family_clean == "hrv" &
+        prior_clean %in% c("narrow", "medium", "wide")
+    ) |
+      (
+        outcome_family_clean == "dass" &
+          prior_clean %in% c("base", "medium", "wide")
+      )
+  ) |>
+  dplyr::select(
+    model,
+    outcome_family_clean,
+    family,
+    prior,
+    prior_info,
+    variable,
+    param,
+    Mode,
+    CI,
+    CI_low,
+    CI_high,
+    bf_against_null,
+    bf_for_null,
+    ROPE_Percentage,
+    BF_ROPE = rope_inside,
+    rope_decision,
+    bayes_fdr_q,
+    bayes_fdr_n_tested,
+    bayes_fdr_n_discoveries,
+    discover,
+    Rhat.y,
+    Bulk_ESS,
+    Tail_ESS,
+    fdr_scope
+  )
+
+  supplementary_key <- c(
+  "model",
+  "family",
+  "prior",
+  "variable",
+  "param"
+)
+
+stopifnot(
+  nrow(supplementary_data_1) == 1938L,
+  ncol(supplementary_data_1) == 24L,
+  !anyDuplicated(supplementary_data_1[supplementary_key]),
+  sum(supplementary_data_1$model == "time2x4") == 273L,
+  setequal(
+    unique(supplementary_data_1$model),
+    reported_models
+  )
+)
+
+expected_bf_rope_na <- tibble::tribble(
+  ~model, ~family, ~prior, ~variable, ~param,
+  "delta_deep_only_dass",
+  "student",
+  "base",
+  "depression_score",
+  "Intercept",
+  "delta_deep_only_dass",
+  "student",
+  "medium",
+  "depression_score",
+  "Intercept",
+  "delta_deep_only_dass",
+  "student",
+  "wide",
+  "depression_score",
+  "Intercept"
+)
+
+actual_bf_rope_na <- supplementary_data_1 |>
+  dplyr::filter(is.na(BF_ROPE)) |>
+  dplyr::select(dplyr::all_of(supplementary_key))
+
+stopifnot(
+  nrow(
+    dplyr::anti_join(
+      actual_bf_rope_na,
+      expected_bf_rope_na,
+      by = supplementary_key
+    )
+  ) == 0L,
+  nrow(
+    dplyr::anti_join(
+      expected_bf_rope_na,
+      actual_bf_rope_na,
+      by = supplementary_key
+    )
+  ) == 0L
+)
+
+readr::write_csv(
+  supplementary_data_1,
+  file.path(
+    table_dir,
+    "Supplementary_Data_1_complete_Bayesian_ROPE_FDR_model_summary.csv"
+  ),
+  na = "NA"
+)
+
+model_key_source <- file.path(
+  project_root,
+  "config",
+  "supplementary_data_1_model_code_key.csv"
+)
+
+model_code_key <- readr::read_csv(
+  model_key_source,
+  show_col_types = FALSE
+)
+
+stopifnot(
+  nrow(model_code_key) == length(reported_models),
+  !anyDuplicated(model_code_key$model),
+  setequal(
+    model_code_key$model,
+    reported_models
+  )
+)
+
+readr::write_csv(
+  model_code_key,
+  file.path(
+    table_dir,
+    "Supplementary_Data_1_model_code_key.csv"
+  )
+)
+
 writeLines(capture.output(sessionInfo()), file.path(output_paths$session, "sessionInfo_tables.txt"))
 message("Final manuscript tables written to: ", table_dir)

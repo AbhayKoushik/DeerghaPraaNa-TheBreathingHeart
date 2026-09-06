@@ -166,8 +166,8 @@ A successful run ends with:
 
 ```text
 R pipeline validation passed:
-  45 model types
-  485 model-variable paths
+  46 model types
+  498 model-variable paths
   no Bayesian sampling performed
 ```
 

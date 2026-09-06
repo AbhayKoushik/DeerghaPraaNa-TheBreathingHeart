@@ -66,8 +66,8 @@ The R validation command checks:
 - expected analytic sample sizes;
 - the model registry;
 - HRV and DASS prior routing;
-- all 45 registered model types;
-- all 485 model-variable construction paths;
+- all 46 registered model types;
+- all 498 model-variable construction paths;
 - non-empty model datasets;
 - explicit prior assignment.
 
@@ -78,8 +78,8 @@ A successful validation ends with:
 
 ```text
 R pipeline validation passed:
-  45 model types
-  485 model-variable paths
+  46 model types
+  498 model-variable paths
   no Bayesian sampling performed
 ```
 
@@ -107,7 +107,7 @@ This is the full publication-reproduction workflow. It performs:
 6. Manuscript figure generation.
 7. Session-information capture.
 
-The complete run evaluates 1,455 prior-specific Bayesian fits:
+The complete run evaluates 1,494 prior-specific Bayesian fits:
 
 - HRV models: narrow, medium and wide priors
 - DASS models: medium, wide and base priors

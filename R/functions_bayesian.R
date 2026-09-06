@@ -6,14 +6,12 @@
 # docs/refactor_audit.md. Generated code contains no local paths.
 # ============================================================
 
-# Source line 164: get_fig_label
 get_fig_label <- function(x) {
   x <- as.character(x)
   out <- unname(figure_labels[x])
   ifelse(is.na(out), x, out)
 }
 
-# Source line 174: get_delta_reference_sd
 get_delta_reference_sd <- function(df, var_name, model_type) {
 
   if (model_type %in% c(
@@ -47,7 +45,6 @@ get_delta_reference_sd <- function(df, var_name, model_type) {
   ref_sd
 }
 
-# Source line 207: scale_delta_by_reference_sd
 scale_delta_by_reference_sd <- function(model_df, source_df, var_name, model_type) {
 
   ref_sd <- get_delta_reference_sd(
@@ -72,7 +69,6 @@ scale_delta_by_reference_sd <- function(model_df, source_df, var_name, model_typ
     droplevels()
 }
 
-# Source line 231: is_delta_outcome_model
 is_delta_outcome_model <- function(model_type) {
   model_type %in% c(
     "delta",
@@ -104,14 +100,12 @@ is_delta_outcome_model <- function(model_type) {
   )
 }
 
-# Source line 262: safe_write_csv
 safe_write_csv <- function(df, path) {
   if (!is.null(df) && nrow(df) > 0) {
     readr::write_csv(df, path)
   }
 }
 
-# Source line 268: safe_log
 safe_log <- function(x) {
   out <- rep(NA_real_, length(x))
   ok <- is.finite(x) & !is.na(x) & x > 0
@@ -119,7 +113,6 @@ safe_log <- function(x) {
   out
 }
 
-# Source line 275: zscore_safe
 zscore_safe <- function(x) {
   if (all(is.na(x))) return(x)
   mu <- mean(x, na.rm = TRUE)
@@ -128,7 +121,6 @@ zscore_safe <- function(x) {
   (x - mu) / sdv
 }
 
-# Source line 283: format_bf_label
 format_bf_label <- function(x) {
   dplyr::case_when(
     is.na(x) ~ "BF10 = NA",
@@ -138,13 +130,11 @@ format_bf_label <- function(x) {
   )
 }
 
-# Source line 292: safe_capture_output
 safe_capture_output <- function(x, file) {
   zz <- capture.output(x)
   writeLines(zz, con = file)
 }
 
-# Source line 304: coerce_to_supported_family
 coerce_to_supported_family <- function(fam) {
   # keep only the families your current pipeline supports
   if (is.na(fam) || is.null(fam)) return("student")
@@ -156,7 +146,6 @@ coerce_to_supported_family <- function(fam) {
   "student"
 }
 
-# Source line 315: safe_log_for_skewed
 safe_log_for_skewed <- function(x) {
   x <- as.numeric(x)
 
@@ -175,7 +164,6 @@ safe_log_for_skewed <- function(x) {
   ))
 }
 
-# Source line 333: standardize_safe
 standardize_safe <- function(x) {
   x <- as.numeric(x)
   mu <- mean(x, na.rm = TRUE)
@@ -188,7 +176,6 @@ standardize_safe <- function(x) {
   (x - mu) / sdv
 }
 
-# Source line 345: infer_family_from_vector
 infer_family_from_vector <- function(x, default_family = "student") {
 
   x_raw_num <- as.numeric(x)
@@ -236,7 +223,6 @@ infer_family_from_vector <- function(x, default_family = "student") {
   )
 }
 
-# Source line 393: find_prepost_col
 find_prepost_col <- function(df) {
 
   candidates <- names(df)[purrr::map_lgl(df, function(x) {
@@ -251,7 +237,6 @@ find_prepost_col <- function(df) {
   candidates[[1]]
 }
 
-# Source line 408: standardize_prepost_label
 standardize_prepost_label <- function(x) {
   x <- tolower(as.character(x))
 
@@ -264,7 +249,6 @@ standardize_prepost_label <- function(x) {
   )
 }
 
-# Source line 584: cor_table_one
 cor_table_one <- function(data, x, y, label, comparison, method = "pearson") {
   x_sym <- rlang::sym(x)
   y_sym <- rlang::sym(y)
@@ -298,7 +282,6 @@ cor_table_one <- function(data, x, y, label, comparison, method = "pearson") {
   )
 }
 
-# Source line 624: make_dass_floor_summary
 make_dass_floor_summary <- function(dat_dass, dass_vars) {
 
   required_cols <- c("subject", "condition", "time", dass_vars)
@@ -418,7 +401,6 @@ make_dass_floor_summary <- function(dat_dass, dass_vars) {
     arrange(variable, condition)
 }
 
-# Source line 769: make_model1_data
 make_model1_data <- function(df, var_name) {
 
   prepost_col <- find_prepost_col(df)
@@ -480,7 +462,6 @@ make_model1_data <- function(df, var_name) {
   out
 }
 
-# Source line 829: make_time2x2_data
 make_time2x2_data <- function(df, var_name) {
 
   prepost_col <- find_prepost_col(df)
@@ -504,7 +485,79 @@ make_time2x2_data <- function(df, var_name) {
     )
 }
 
-# Source line 853: find_phase_col_from_values
+# Four-phase omnibus HRV model source: pre-rest, intervention average,
+# immediate post-rest, and late recovery.
+mean_finite_scalar <- function(x) {
+  x <- suppressWarnings(as.numeric(x))
+  x <- x[is.finite(x)]
+  if (length(x) == 0L) NA_real_ else mean(x)
+}
+
+make_time2x4_source <- function(dat_long_raw, vars) {
+  rest_df <- dat_long_raw %>%
+    dplyr::mutate(
+      subject = clean_subject_id(subject),
+      condition = as.character(condition),
+      phase = as.character(phase)
+    ) %>%
+    dplyr::filter(phase %in% c("rs2", "rs3", "rs4")) %>%
+    dplyr::select(subject, condition, phase, dplyr::all_of(vars))
+
+  intervention_df <- dat_long_raw %>%
+    dplyr::mutate(
+      subject = clean_subject_id(subject),
+      condition = as.character(condition),
+      phase = as.character(phase)
+    ) %>%
+    dplyr::filter(phase %in% c("test1", "test2")) %>%
+    dplyr::group_by(subject, condition) %>%
+    dplyr::summarise(
+      dplyr::across(dplyr::all_of(vars), mean_finite_scalar),
+      .groups = "drop"
+    ) %>%
+    dplyr::mutate(phase = "test_avg")
+
+  dplyr::bind_rows(rest_df, intervention_df) %>%
+    dplyr::mutate(
+      subject = factor(subject),
+      condition = stats::relevel(
+        factor(condition, levels = c("control", "deep")),
+        ref = reference_condition
+      ),
+      phase = factor(
+        phase,
+        levels = c("rs2", "test_avg", "rs3", "rs4")
+      )
+    ) %>%
+    droplevels()
+}
+
+make_time2x4_data <- function(df, var_name) {
+  df %>%
+    dplyr::filter(
+      as.character(phase) %in% c("rs2", "test_avg", "rs3", "rs4")
+    ) %>%
+    dplyr::transmute(
+      subject = factor(clean_subject_id(subject)),
+      condition = stats::relevel(
+        factor(as.character(condition), levels = c("control", "deep")),
+        ref = reference_condition
+      ),
+      time = factor(
+        as.character(phase),
+        levels = c("rs2", "test_avg", "rs3", "rs4")
+      ),
+      y = suppressWarnings(as.numeric(.data[[var_name]]))
+    ) %>%
+    dplyr::filter(
+      !is.na(subject),
+      !is.na(condition),
+      !is.na(time),
+      is.finite(y)
+    ) %>%
+    droplevels()
+}
+
 find_phase_col_from_values <- function(df) {
   phase_candidates <- names(df)[purrr::map_lgl(df, function(x) {
     vals <- unique(as.character(x))
@@ -518,7 +571,6 @@ find_phase_col_from_values <- function(df) {
   phase_candidates[[1]]
 }
 
-# Source line 866: make_intervention_test_avg_raw
 make_intervention_test_avg_raw <- function(raw_df, var_names) {
 
   phase_col <- find_phase_col_from_values(raw_df)
@@ -578,7 +630,6 @@ make_intervention_test_avg_raw <- function(raw_df, var_names) {
   dplyr::bind_rows(pre_df, post_df)
 }
 
-# Source line 925: make_sustained_rs4_raw
 make_sustained_rs4_raw <- function(raw_df, var_names) {
 
   phase_col <- find_phase_col_from_values_rs2_rs4(raw_df)
@@ -615,7 +666,6 @@ make_sustained_rs4_raw <- function(raw_df, var_names) {
   dplyr::bind_rows(pre_df, post_df)
 }
 
-# Source line 962: find_phase_col_from_values_rs2_rs4
 find_phase_col_from_values_rs2_rs4 <- function(df) {
   phase_candidates <- names(df)[purrr::map_lgl(df, function(x) {
     vals <- unique(as.character(x))
@@ -629,7 +679,6 @@ find_phase_col_from_values_rs2_rs4 <- function(df) {
   phase_candidates[[1]]
 }
 
-# Source line 975: make_c1_data
 make_c1_data <- function(df, var_name, predictor = c("intervention", "dose")) {
   predictor <- match.arg(predictor)
   phase_col <- find_phase_col_from_values(df)
@@ -691,7 +740,6 @@ make_c1_data <- function(df, var_name, predictor = c("intervention", "dose")) {
   out
 }
 
-# Source line 1045: mean_finite
 mean_finite <- function(...) {
   mat <- cbind(...)
   mat <- apply(mat, 2, function(x) suppressWarnings(as.numeric(x)))
@@ -703,7 +751,6 @@ mean_finite <- function(...) {
   })
 }
 
-# Source line 1056: build_h3_dataset_auto
 build_h3_dataset_auto <- function(
     dat_outcome,
     dat_moderator,
@@ -797,7 +844,6 @@ build_h3_dataset_auto <- function(
   out
 }
 
-# Source line 1187: parse_date_flex
 parse_date_flex <- function(x) {
   x <- stringr::str_trim(as.character(x))
 
@@ -812,7 +858,6 @@ parse_date_flex <- function(x) {
   )
 }
 
-# Source line 1201: zscore_nonmissing
 zscore_nonmissing <- function(x) {
   x <- as.numeric(x)
   mu <- mean(x, na.rm = TRUE)
@@ -821,7 +866,6 @@ zscore_nonmissing <- function(x) {
   (x - mu) / sdv
 }
 
-# Source line 1215: clean_group
 clean_group <- function(x) {
   x <- str_trim(str_to_lower(as.character(x)))
   case_when(
@@ -831,7 +875,6 @@ clean_group <- function(x) {
   )
 }
 
-# Source line 1224: clean_subject_id
 clean_subject_id <- function(x) {
   value <- trimws(as.character(x))
 
@@ -867,8 +910,6 @@ clean_subject_id <- function(x) {
   value
 }
 
-
-# Source line 1228: clean_gender
 clean_gender <- function(x) {
   x <- tolower(stringr::str_trim(as.character(x)))
   dplyr::case_when(
@@ -878,7 +919,6 @@ clean_gender <- function(x) {
   )
 }
 
-# Source line 1380: build_c2a_order_dataset_hrv
 build_c2a_order_dataset_hrv <- function(dat_proc, var_name, meta_order) {
 
   phase_col <- find_prepost_col(dat_proc)
@@ -928,7 +968,6 @@ build_c2a_order_dataset_hrv <- function(dat_proc, var_name, meta_order) {
     droplevels()
 }
 
-# Source line 1429: build_c2a_order_dataset_dass
 build_c2a_order_dataset_dass <- function(dat_proc, var_name, meta_order) {
 
   time_col <- find_prepost_col(dat_proc)
@@ -978,19 +1017,16 @@ build_c2a_order_dataset_dass <- function(dat_proc, var_name, meta_order) {
     droplevels()
 }
 
-# Source line 1486: get_pre_phase_one
 get_pre_phase_one <- function() {
   if (length(pre_phase) > 1) return("rs2")
   pre_phase
 }
 
-# Source line 1491: get_post_phase_one
 get_post_phase_one <- function() {
   if (length(post_phase) > 1) return("rs3")
   post_phase
 }
 
-# Source line 1500: build_c2b_day_dataset_hrv
 build_c2b_day_dataset_hrv <- function(dat_proc, var_name, meta_day_long) {
 
   dat_proc %>%
@@ -1043,7 +1079,6 @@ build_c2b_day_dataset_hrv <- function(dat_proc, var_name, meta_day_long) {
     droplevels()
 }
 
-# Source line 1556: build_c2b_day_dataset_dass
 build_c2b_day_dataset_dass <- function(dat_proc, var_name, meta_day_long) {
 
   dat_proc %>%
@@ -1096,7 +1131,6 @@ build_c2b_day_dataset_dass <- function(dat_proc, var_name, meta_day_long) {
     droplevels()
 }
 
-# Source line 1612: build_c3a_age_dataset_hrv
 build_c3a_age_dataset_hrv <- function(dat_proc, var_name, meta_demo) {
 
   phase_col <- find_prepost_col(dat_proc)
@@ -1140,7 +1174,6 @@ build_c3a_age_dataset_hrv <- function(dat_proc, var_name, meta_demo) {
     droplevels()
 }
 
-# Source line 1655: build_c3b_sex_dataset_hrv
 build_c3b_sex_dataset_hrv <- function(dat_proc, var_name, meta_demo) {
 
   phase_col <- find_prepost_col(dat_proc)
@@ -1184,7 +1217,6 @@ build_c3b_sex_dataset_hrv <- function(dat_proc, var_name, meta_demo) {
     droplevels()
 }
 
-# Source line 1698: build_c3c_bmi_dataset_hrv
 build_c3c_bmi_dataset_hrv <- function(dat_proc, var_name, meta_demo) {
 
   phase_col <- find_prepost_col(dat_proc)
@@ -1228,7 +1260,6 @@ build_c3c_bmi_dataset_hrv <- function(dat_proc, var_name, meta_demo) {
     droplevels()
 }
 
-# Source line 1741: build_c3a_age_dataset_dass
 build_c3a_age_dataset_dass <- function(dat_proc, var_name, meta_demo) {
 
   time_col <- find_prepost_col(dat_proc)
@@ -1272,7 +1303,6 @@ build_c3a_age_dataset_dass <- function(dat_proc, var_name, meta_demo) {
     droplevels()
 }
 
-# Source line 1784: build_c3b_sex_dataset_dass
 build_c3b_sex_dataset_dass <- function(dat_proc, var_name, meta_demo) {
 
   time_col <- find_prepost_col(dat_proc)
@@ -1316,7 +1346,6 @@ build_c3b_sex_dataset_dass <- function(dat_proc, var_name, meta_demo) {
     droplevels()
 }
 
-# Source line 1827: build_c3c_bmi_dataset_dass
 build_c3c_bmi_dataset_dass <- function(dat_proc, var_name, meta_demo) {
 
   time_col <- find_prepost_col(dat_proc)
@@ -1360,7 +1389,6 @@ build_c3c_bmi_dataset_dass <- function(dat_proc, var_name, meta_demo) {
     droplevels()
 }
 
-# Source line 1870: make_delta_data
 make_delta_data <- function(df, var_name) {
 
   prepost_col <- find_prepost_col(df)
@@ -1414,7 +1442,6 @@ make_delta_data <- function(df, var_name) {
     droplevels()
 }
 
-# Source line 1923: make_deltal_data
 make_deltal_data <- function(dat_proc, var_name) {
 
   dat_proc %>%
@@ -1453,7 +1480,6 @@ make_deltal_data <- function(dat_proc, var_name) {
     droplevels()
 }
 
-# Source line 1963: prepare_one_variable_raw_spec
 prepare_one_variable_raw_spec <- function(raw_df, var_name, default_family = "student") {
 
   list(
@@ -1469,7 +1495,6 @@ prepare_one_variable_raw_spec <- function(raw_df, var_name, default_family = "st
   )
 }
 
-# Source line 1978: build_variable_family_specs_raw
 build_variable_family_specs_raw <- function(dat_rs, dat_dass, model_imp_vars, model_dass_vars, out_dir = NULL) {
 
   specs <- list()
@@ -1506,7 +1531,6 @@ build_variable_family_specs_raw <- function(dat_rs, dat_dass, model_imp_vars, mo
   list(specs = specs, table = ref_tbl)
 }
 
-# Source line 2014: make_br_delta_data
 make_br_delta_data <- function(
     dat_br,
     br_var = "BR_phase_bcpm",
@@ -1557,7 +1581,6 @@ make_br_delta_data <- function(
     dplyr::select(subject, condition, BR_delta)
 }
 
-# Source line 2064: build_hrvbr_delta_dataset
 build_hrvbr_delta_dataset <- function(
     dat_outcome,
     dat_br,
@@ -1607,7 +1630,6 @@ build_hrvbr_delta_dataset <- function(
   out %>% droplevels()
 }
 
-# Source line 2113: get_hrvbr_br_phases
 get_hrvbr_br_phases <- function(model_type) {
 
   if (model_type %in% c(
@@ -1645,7 +1667,6 @@ get_hrvbr_br_phases <- function(model_type) {
   stop("No BR phase settings for model_type: ", model_type)
 }
 
-# Source line 2150: make_model2_data
 make_model2_data <- function(df, var_name) {
 
   prepost_col <- find_prepost_col(df)
@@ -1692,7 +1713,6 @@ make_model2_data <- function(df, var_name) {
     )
 }
 
-# Source line 2199: collect_fixef_mixed_family
 collect_fixef_mixed_family <- function(vars, out_dir, prefix_base, var_specs) {
   purrr::map_dfr(vars, function(v) {
     if (is.null(var_specs[[v]])) return(NULL)
@@ -1709,7 +1729,6 @@ collect_fixef_mixed_family <- function(vars, out_dir, prefix_base, var_specs) {
   })
 }
 
-# Source line 2215: collect_bf_mixed_family
 collect_bf_mixed_family <- function(vars, out_dir, prefix_base, var_specs) {
   out <- purrr::map_dfr(vars, function(v) {
     if (is.null(var_specs[[v]])) return(NULL)
@@ -1732,15 +1751,12 @@ collect_bf_mixed_family <- function(vars, out_dir, prefix_base, var_specs) {
   out
 }
 
-# Source line 2239: should_run_variable
 should_run_variable <- function(out_dir, prefix_base, var_name, var_specs, overwrite = FALSE) {
   fam <- var_specs[[var_name]]$info$family_used[[1]]
   prefix <- make_save_prefix(prefix_base, fam)
   fixef_file <- file.path(out_dir, paste0("fixef_", prefix, "_", var_name, ".csv"))
   overwrite || !file.exists(fixef_file)
 }
-
-# Source line 2253: run_model1_auto
 
 # Audit the validated legacy model1 row-selection behaviour.
 # This function records dropped rows but does not alter model data.
@@ -1857,7 +1873,6 @@ audit_model1_legacy_row_loss <- function(
   invisible(audit)
 }
 
-
 run_model1_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -1910,7 +1925,6 @@ run_model1_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_s
   fits
 }
 
-# Source line 2295: run_model1_deep_only_auto
 run_model1_deep_only_auto <- function(vars, out_dir, var_specs, overwrite = FALSE) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -1956,7 +1970,6 @@ run_model1_deep_only_auto <- function(vars, out_dir, var_specs, overwrite = FALS
   fits
 }
 
-# Source line 2340: run_delta_deep_only_auto
 run_delta_deep_only_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -2007,7 +2020,6 @@ run_delta_deep_only_auto <- function(vars, out_dir, var_specs, overwrite = FALSE
   fits
 }
 
-# Source line 2390: run_deltai_deep_only_auto
 run_deltai_deep_only_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -2056,7 +2068,6 @@ run_deltai_deep_only_auto <- function(vars, out_dir, var_specs, overwrite = FALS
   fits
 }
 
-# Source line 2438: run_delta_deep_only_dass_auto
 run_delta_deep_only_dass_auto <- function(
     vars,
     out_dir,
@@ -2120,7 +2131,6 @@ run_delta_deep_only_dass_auto <- function(
   fits
 }
 
-# Source line 2501: run_delta_control_only_auto
 run_delta_control_only_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -2169,7 +2179,6 @@ run_delta_control_only_auto <- function(vars, out_dir, var_specs, overwrite = FA
   fits
 }
 
-# Source line 2549: run_deltai_control_only_auto
 run_deltai_control_only_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -2218,7 +2227,6 @@ run_deltai_control_only_auto <- function(vars, out_dir, var_specs, overwrite = F
   fits
 }
 
-# Source line 2597: run_delta_control_only_dass_auto
 run_delta_control_only_dass_auto <- function(
     vars,
     out_dir,
@@ -2282,7 +2290,6 @@ run_delta_control_only_dass_auto <- function(
   fits
 }
 
-# Source line 2659: run_model2_auto
 run_model2_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -2322,7 +2329,6 @@ run_model2_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_s
   fits
 }
 
-# Source line 2698: run_hrvbr_delta_auto
 run_hrvbr_delta_auto <- function(
     vars,
     out_dir,
@@ -2415,7 +2421,6 @@ run_hrvbr_delta_auto <- function(
   fits
 }
 
-# Source line 2790: run_delta_auto
 run_delta_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -2463,7 +2468,6 @@ run_delta_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_se
   fits
 }
 
-# Source line 2837: run_deltal_auto
 run_deltal_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
 
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
@@ -2521,7 +2525,6 @@ run_deltal_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_s
   fits
 }
 
-# Source line 2894: run_deltal_condition_only_auto
 run_deltal_condition_only_auto <- function(
     vars,
     out_dir,
@@ -2591,7 +2594,6 @@ run_deltal_condition_only_auto <- function(
   fits
 }
 
-# Source line 2962: run_delta_2_auto
 run_delta_2_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -2639,7 +2641,6 @@ run_delta_2_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_
   fits
 }
 
-# Source line 3009: run_time2x2_auto
 run_time2x2_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -2679,7 +2680,6 @@ run_time2x2_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_
   fits
 }
 
-# Source line 3048: run_time2x2_2_auto
 run_time2x2_2_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -2719,7 +2719,78 @@ run_time2x2_2_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prio
   fits
 }
 
-# Source line 3087: get_h3_moderator_data
+run_time2x4_auto <- function(
+  vars,
+  out_dir,
+  var_specs,
+  overwrite = FALSE,
+  prior_setting
+) {
+  dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+
+  fits <- vector("list", length(vars))
+  names(fits) <- vars
+
+  for (v in vars) {
+    if (is.null(var_specs[[v]])) next
+
+    family_name <- var_specs[[v]]$info$family_used[[1]]
+    save_prefix <- make_save_prefix("time2x4", family_name)
+
+    if (!should_run_variable(
+      out_dir,
+      "time2x4",
+      v,
+      var_specs,
+      overwrite = overwrite
+    )) {
+      message(
+        "Skipping time2x4 var already fit: ",
+        v,
+        " [",
+        family_name,
+        "]"
+      )
+      next
+    }
+
+    message(
+      "Time2x4 omnibus HRV model [",
+      family_name,
+      "]: ",
+      v
+    )
+
+    model_df <- make_time2x4_data(var_specs[[v]]$data, v)
+    if (nrow(model_df) < 5L) next
+
+    priors <- get_priors_generic(
+      "time2x4",
+      family_name = family_name,
+      prior_setting = prior_setting
+    )
+
+    fits[[v]] <- fit_model_by_family(
+      family_name = family_name,
+      data = model_df,
+      formula_obj = bf(y ~ condition * time + (1 | subject)),
+      priors = priors,
+      var_name = v,
+      out_dir = out_dir,
+      save_prefix = save_prefix,
+      bf_terms = c(
+        "conditiondeep:timetest_avg",
+        "conditiondeep:timers3",
+        "conditiondeep:timers4"
+      ),
+      main_plot_term = "conditiondeep:timers3",
+      allow_fallback = FALSE
+    )
+  }
+
+  fits
+}
+
 get_h3_moderator_data <- function(x) {
 
   if (x %in% c("model3_h3a", "model3i_h3a")) {
@@ -2741,7 +2812,6 @@ get_h3_moderator_data <- function(x) {
   stop("No H3 moderator data found containing variable: ", moderator_var)
 }
 
-# Source line 3108: run_h3_auto
 run_h3_auto <- function(
     vars,
     out_dir,
@@ -2813,7 +2883,6 @@ run_h3_auto <- function(
   fits
 }
 
-# Source line 3179: run_model3_h3a_auto
 run_model3_h3a_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   run_h3_auto(
     vars = vars,
@@ -2828,7 +2897,6 @@ run_model3_h3a_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, pri
   , prior_setting = prior_setting)
 }
 
-# Source line 3193: run_model3i_h3a_auto
 run_model3i_h3a_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   run_h3_auto(
     vars = vars,
@@ -2843,7 +2911,6 @@ run_model3i_h3a_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, pr
   , prior_setting = prior_setting)
 }
 
-# Source line 3207: run_model4_h3b_auto
 run_model4_h3b_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   run_h3_auto(
     vars = vars,
@@ -2858,7 +2925,6 @@ run_model4_h3b_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, pri
   , prior_setting = prior_setting)
 }
 
-# Source line 3221: run_model4i_h3b_auto
 run_model4i_h3b_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   run_h3_auto(
     vars = vars,
@@ -2873,7 +2939,6 @@ run_model4i_h3b_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, pr
   , prior_setting = prior_setting)
 }
 
-# Source line 3235: run_c1a_auto
 run_c1a_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -2913,7 +2978,6 @@ run_c1a_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_sett
   fits
 }
 
-# Source line 3274: run_c1b_auto
 run_c1b_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -2953,7 +3017,6 @@ run_c1b_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_sett
   fits
 }
 
-# Source line 3313: run_c2a_hrv_auto
 run_c2a_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   fits <- vector("list", length(vars))
@@ -3001,7 +3064,6 @@ run_c2a_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_
   fits
 }
 
-# Source line 3360: run_c2b_hrv_auto
 run_c2b_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
 
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
@@ -3055,7 +3117,6 @@ run_c2b_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_
   fits
 }
 
-# Source line 3413: run_c3a_hrv_auto
 run_c3a_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   fits <- vector("list", length(vars)); names(fits) <- vars
@@ -3091,7 +3152,6 @@ run_c3a_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_
   fits
 }
 
-# Source line 3448: run_c3b_hrv_auto
 run_c3b_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   fits <- vector("list", length(vars)); names(fits) <- vars
@@ -3127,7 +3187,6 @@ run_c3b_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_
   fits
 }
 
-# Source line 3483: run_c3c_hrv_auto
 run_c3c_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   fits <- vector("list", length(vars)); names(fits) <- vars
@@ -3163,7 +3222,6 @@ run_c3c_hrv_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_
   fits
 }
 
-# Source line 3518: run_c2a_dass_auto
 run_c2a_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   fits <- vector("list", length(vars))
@@ -3211,7 +3269,6 @@ run_c2a_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior
   fits
 }
 
-# Source line 3565: run_c2b_dass_auto
 run_c2b_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
 
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
@@ -3265,7 +3322,6 @@ run_c2b_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior
   fits
 }
 
-# Source line 3618: run_c3a_dass_auto
 run_c3a_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   fits <- vector("list", length(vars)); names(fits) <- vars
@@ -3301,7 +3357,6 @@ run_c3a_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior
   fits
 }
 
-# Source line 3653: run_c3b_dass_auto
 run_c3b_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   fits <- vector("list", length(vars)); names(fits) <- vars
@@ -3337,7 +3392,6 @@ run_c3b_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior
   fits
 }
 
-# Source line 3688: run_c3c_dass_auto
 run_c3c_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   fits <- vector("list", length(vars)); names(fits) <- vars
@@ -3373,7 +3427,6 @@ run_c3c_dass_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior
   fits
 }
 
-# Source line 3723: run_model1i_auto
 run_model1i_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -3413,7 +3466,6 @@ run_model1i_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_
   fits
 }
 
-# Source line 3762: run_deltai_auto
 run_deltai_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -3461,7 +3513,6 @@ run_deltai_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_s
   fits
 }
 
-# Source line 3809: run_model1s_auto
 run_model1s_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -3501,7 +3552,6 @@ run_model1s_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_
   fits
 }
 
-# Source line 3848: run_deltas_auto
 run_deltas_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -3549,7 +3599,6 @@ run_deltas_auto <- function(vars, out_dir, var_specs, overwrite = FALSE, prior_s
   fits
 }
 
-# Source line 3895: run_delta_condition_only_auto
 run_delta_condition_only_auto <- function(
     vars,
     out_dir,
@@ -3627,7 +3676,6 @@ run_delta_condition_only_auto <- function(
   fits
 }
 
-# Source line 3977: compute_bf_for_term
 compute_bf_for_term <- function(fit, fixef_term) {
   if (is.null(fit) || is.na(fixef_term)) {
     return(tibble(term = character(), bayesf = numeric()))
@@ -3662,7 +3710,6 @@ compute_bf_for_term <- function(fit, fixef_term) {
     )
 }
 
-# Source line 4011: extract_draws_for_term
 extract_draws_for_term <- function(fit, fixef_term, variable, label) {
   if (is.null(fit) || is.na(fixef_term)) return(NULL)
 
@@ -3681,7 +3728,6 @@ extract_draws_for_term <- function(fit, fixef_term, variable, label) {
   )
 }
 
-# Source line 4029: extract_within_condition_draws
 extract_within_condition_draws <- function(fit, variable) {
   if (is.null(fit)) return(NULL)
 
@@ -3722,7 +3768,6 @@ extract_within_condition_draws <- function(fit, variable) {
   bind_rows(out)
 }
 
-# Source line 4069: extract_moderated_condition_draws
 extract_moderated_condition_draws <- function(fit, variable, moderator_name) {
   if (is.null(fit)) return(NULL)
 
@@ -3763,7 +3808,6 @@ extract_moderated_condition_draws <- function(fit, variable, moderator_name) {
   )
 }
 
-# Source line 4113: save_basic_bayes_plots
 save_basic_bayes_plots <- function(fit, var_name, out_dir, prefix, main_term = NULL) {
   if (is.null(fit)) return(invisible(NULL))
 
@@ -3814,7 +3858,6 @@ save_basic_bayes_plots <- function(fit, var_name, out_dir, prefix, main_term = N
   }
 }
 
-# Source line 4163: make_custom_posterior_panel
 make_custom_posterior_panel <- function(
     posterior_df,
     out_dir,
@@ -3882,7 +3925,6 @@ make_custom_posterior_panel <- function(
   invisible(p)
 }
 
-# Source line 4230: fit_gaussian_model
 fit_gaussian_model <- function(
     data,
     formula_obj,
@@ -4009,7 +4051,6 @@ fit_gaussian_model <- function(
   fit
 }
 
-# Source line 4356: fit_student_model
 fit_student_model <- function(
     data,
     formula_obj,
@@ -4124,7 +4165,6 @@ fit_student_model <- function(
   fit
 }
 
-# Source line 4470: extract_lmem_fixed_effects
 extract_lmem_fixed_effects <- function(fit, conf_method = "Wald") {
   out <- tryCatch(
     broom.mixed::tidy(fit, effects = "fixed", conf.int = TRUE, conf.method = conf_method),
@@ -4158,7 +4198,6 @@ extract_lmem_fixed_effects <- function(fit, conf_method = "Wald") {
   out
 }
 
-# Source line 4503: extract_lmem_anova
 extract_lmem_anova <- function(fit) {
   a <- tryCatch(anova(fit), error = function(e) NULL)
   if (is.null(a)) return(NULL)
@@ -4167,14 +4206,12 @@ extract_lmem_anova <- function(fit) {
     rownames_to_column("term")
 }
 
-# Source line 4511: extract_lmem_ranef_varcorr
 extract_lmem_ranef_varcorr <- function(fit) {
   vc <- tryCatch(as.data.frame(VarCorr(fit)), error = function(e) NULL)
   if (is.null(vc)) return(NULL)
   vc
 }
 
-# Source line 4517: save_lmem_diagnostics
 save_lmem_diagnostics <- function(fit, var_name, lmem_dir, prefix) {
   res_df <- tibble(
     fitted = fitted(fit),
@@ -4222,7 +4259,6 @@ save_lmem_diagnostics <- function(fit, var_name, lmem_dir, prefix) {
   )
 }
 
-# Source line 4564: fit_lmem_model
 fit_lmem_model <- function(
     data,
     formula_list,
@@ -4313,7 +4349,6 @@ fit_lmem_model <- function(
   fit
 }
 
-# Source line 4655: fit_model_by_family
 fit_model_by_family <- function(
     family_name = c("student", "gaussian"),
     data,
@@ -4364,13 +4399,11 @@ fit_model_by_family <- function(
   }
 }
 
-# Source line 4705: make_save_prefix
 make_save_prefix <- function(prefix_base, family_name = c("student", "gaussian")) {
   family_name <- match.arg(family_name)
   paste0(prefix_base, "_", family_name)
 }
 
-# Source line 4714: collect_fixef
 collect_fixef <- function(vars, out_dir, prefix) {
   purrr::map_dfr(vars, function(v) {
     f <- file.path(out_dir, paste0("fixef_", prefix, "_", v, ".csv"))
@@ -4383,7 +4416,6 @@ collect_fixef <- function(vars, out_dir, prefix) {
   })
 }
 
-# Source line 4726: collect_bf
 collect_bf <- function(vars, out_dir, prefix) {
   out <- purrr::map_dfr(vars, function(v) {
     f <- file.path(out_dir, paste0("bf_", prefix, "_", v, ".csv"))
@@ -4405,7 +4437,6 @@ collect_bf <- function(vars, out_dir, prefix) {
   out
 }
 
-# Source line 4747: collect_lmem_fixef
 collect_lmem_fixef <- function(vars, out_dir, prefix) {
   purrr::map_dfr(vars, function(v) {
     f <- file.path(out_dir, "lmem", paste0("fixef_", prefix, "_", v, "_lmem.csv"))
@@ -4418,7 +4449,6 @@ collect_lmem_fixef <- function(vars, out_dir, prefix) {
   })
 }
 
-# Source line 4759: collect_lmem_anova
 collect_lmem_anova <- function(vars, out_dir, prefix) {
   purrr::map_dfr(vars, function(v) {
     f <- file.path(out_dir, "lmem", paste0("anova_", prefix, "_", v, "_lmem.csv"))
@@ -4431,7 +4461,6 @@ collect_lmem_anova <- function(vars, out_dir, prefix) {
   })
 }
 
-# Source line 4771: save_bayes_summary_tables
 save_bayes_summary_tables <- function(vars, out_dir, prefix) {
   all_fixef <- collect_fixef(vars, out_dir, prefix)
   all_bf    <- collect_bf(vars, out_dir, prefix)
@@ -4455,7 +4484,6 @@ save_bayes_summary_tables <- function(vars, out_dir, prefix) {
   }
 }
 
-# Source line 4794: save_lmem_summary_tables
 save_lmem_summary_tables <- function(vars, out_dir, prefix) {
   all_fixef_lmem <- collect_lmem_fixef(vars, out_dir, prefix)
   all_anova_lmem <- collect_lmem_anova(vars, out_dir, prefix)
@@ -4478,7 +4506,6 @@ save_lmem_summary_tables <- function(vars, out_dir, prefix) {
   }
 }
 
-# Source line 4823: get_priors_generic
 get_priors_generic <- function(
     model_type = c("model1", "delta_deep_only", "delta_deep_only_dass","deltai_deep_only",
                    "delta_control_only", "delta_control_only_dass","deltai_control_only",
@@ -4487,7 +4514,7 @@ get_priors_generic <- function(
                    "delta_hrvbr_deep_only","deltai_hrvbr_deep_only","deltas_hrvbr_deep_only",
                    "delta_hrvbr_control_only","deltai_hrvbr_control_only","deltas_hrvbr_control_only",
                    "deltai_hrvbr","delta_hrvbr",
-                   "model1i","model1s",  "delta", "deltai", "deltas", "time2x2",
+                   "model1i","model1s",  "delta", "deltai", "deltas", "time2x2",  "time2x4",
                    "model2", "delta_2", "time2x2_2",
                    "model3_h3a","model4_h3b",
                    "model3i_h3a","model4i_h3b",
@@ -4575,6 +4602,71 @@ get_priors_generic <- function(
       return(c(brms::prior(normal(0, 1), class = "b",  coef = "BR_delta"),
                brms::prior(normal(0, 1), class = "b",  coef = "conditiondeep")))
     }
+  }
+
+  # -------------------------
+  # TIME2X4: y ~ condition * time + (1 | subject)
+  # Reference condition = control; reference time = rs2.
+  # -------------------------
+  if (model_type == "time2x4") {
+    prior_sd <- dplyr::case_when(
+      prior_setting == "skeptical" ~ 0.20,
+      prior_setting == "narrow" ~ 0.10,
+      prior_setting == "medium" ~ 0.30,
+      prior_setting == "wide" ~ 0.50,
+      prior_setting == "informed" ~ 0.15,
+      prior_setting == "base" ~ 1.00,
+      TRUE ~ NA_real_
+    )
+
+    if (!is.finite(prior_sd)) {
+      stop("Unsupported prior_setting for time2x4: ", prior_setting)
+    }
+
+    prior_time <- sprintf(
+      "normal(%g, %g)",
+      if (prior_setting == "informed") 0.10 else 0,
+      prior_sd
+    )
+    prior_zero <- sprintf("normal(0, %g)", prior_sd)
+
+    return(c(
+      brms::set_prior(
+        prior_time,
+        class = "b",
+        coef = "timetest_avg"
+      ),
+      brms::set_prior(
+        prior_time,
+        class = "b",
+        coef = "timers3"
+      ),
+      brms::set_prior(
+        prior_time,
+        class = "b",
+        coef = "timers4"
+      ),
+      brms::set_prior(
+        prior_zero,
+        class = "b",
+        coef = "conditiondeep"
+      ),
+      brms::set_prior(
+        prior_zero,
+        class = "b",
+        coef = "conditiondeep:timetest_avg"
+      ),
+      brms::set_prior(
+        prior_zero,
+        class = "b",
+        coef = "conditiondeep:timers3"
+      ),
+      brms::set_prior(
+        prior_zero,
+        class = "b",
+        coef = "conditiondeep:timers4"
+      )
+    ))
   }
 
   # -------------------------
@@ -4727,7 +4819,6 @@ get_priors_generic <- function(
     }
   }
 
-
   # -------------------------
   # MODEL 1: y_post ~ y_pre + condition + (1 | subject)
   # -------------------------
@@ -4870,8 +4961,6 @@ get_priors_generic <- function(
       ))
     }
   }
-
-
 
   # -------------------------
   # C1A / C1B:
@@ -5140,7 +5229,6 @@ get_priors_generic <- function(
   NULL
 }
 
-# Source line 5588: get_vars_for_model
 get_vars_for_model <- function(model_type) {
   if (model_type %in% c( "delta_control_only_dass", "delta_deep_only_dass", "model2", "delta_2", "time2x2_2","c2a_dass","c2b_dass","c3a_dass", "c3b_dass", "c3c_dass")) {
     return(model_dass_vars)
@@ -5149,7 +5237,6 @@ get_vars_for_model <- function(model_type) {
   }
 }
 
-# Source line 5599: relabel_sensitivity_variables
 relabel_sensitivity_variables <- function(df) {
   df %>%
     dplyr::mutate(
@@ -5163,7 +5250,6 @@ relabel_sensitivity_variables <- function(df) {
     )
 }
 
-# Source line 5615: describe_priors_generic
 describe_priors_generic <- function(model_type, family_name, prior_setting) {
   pri_obj <- get_priors_generic(
     model_type = model_type,
@@ -5206,23 +5292,19 @@ describe_priors_generic <- function(model_type, family_name, prior_setting) {
   )
 }
 
-# Source line 5661: normalize_b_parameter
 normalize_b_parameter <- function(x) {
   x <- as.character(x)
   ifelse(grepl("^b_", x), x, paste0("b_", x))
 }
 
-# Source line 5666: strip_b_parameter
 strip_b_parameter <- function(x) {
   sub("^b_", "", as.character(x))
 }
 
-# Source line 5670: safe_file_token
 safe_file_token <- function(x) {
   gsub("[^A-Za-z0-9._-]+", "_", as.character(x))
 }
 
-# Source line 5674: build_rope_range
 build_rope_range <- function(rope_upper, coef_names) {
   if (is.null(rope_upper)) return(NULL)
 
@@ -5252,7 +5334,6 @@ build_rope_range <- function(rope_upper, coef_names) {
   NULL
 }
 
-# Source line 5703: get_parameter_rope_range
 get_parameter_rope_range <- function(rope_upper, parameter) {
   if (is.null(rope_upper)) return(c(NA_real_, NA_real_))
 
@@ -5284,7 +5365,6 @@ get_parameter_rope_range <- function(rope_upper, parameter) {
   c(NA_real_, NA_real_)
 }
 
-# Source line 5738: save_rope_graphics
 save_rope_graphics <- function(
     fit,
     var_name,
@@ -5421,7 +5501,6 @@ save_rope_graphics <- function(
   invisible(p)
 }
 
-# Source line 5878: interpret_fit
 interpret_fit <- function(
     fit,
     rope_upper = 0.10,
@@ -5814,7 +5893,6 @@ interpret_fit <- function(
   )
 }
 
-# Source line 6270: bayes_fdr_group
 bayes_fdr_group <- function(
     group_block,
     coef = NULL,
@@ -5911,8 +5989,6 @@ bayes_fdr_group <- function(
   )
 }
 
-# Source line 6366: run_model_by_type
-
 get_model_domain <- function(model_type) {
   variables <- get_vars_for_model(model_type)
 
@@ -5964,7 +6040,6 @@ is_valid_model_prior <- function(
   prior_setting %in%
     get_allowed_priors_for_model(model_type)
 }
-
 
 run_model_by_type <- function(model_type, out_dir, var_specs, overwrite = FALSE, prior_setting) {
   vars_use <- get_vars_for_model(model_type)
@@ -6070,6 +6145,10 @@ run_model_by_type <- function(model_type, out_dir, var_specs, overwrite = FALSE,
     return(run_time2x2_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
 
+  if (model_type == "time2x4") {
+    return(run_time2x4_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
+  }
+
   if (model_type == "time2x2_2") {
     return(run_time2x2_2_auto(vars_use, out_dir, var_specs, overwrite = overwrite, prior_setting = prior_setting))
   }
@@ -6138,7 +6217,6 @@ run_model_by_type <- function(model_type, out_dir, var_specs, overwrite = FALSE,
   stop("Unsupported model_type: ", model_type)
 }
 
-# Source line 7108: get_specs_for_model
 get_specs_for_model <- function(model_type) {
 
   if (isTRUE(outcome_specific_family_mode)) {
@@ -6148,8 +6226,11 @@ get_specs_for_model <- function(model_type) {
   get_source_specs_for_model(model_type)
 }
 
-# Source line 7117: get_source_specs_for_model
 get_source_specs_for_model <- function(model_type) {
+
+  if (model_type == "time2x4") {
+    return(var_specs_time2x4_raw)
+  }
 
   if (model_type %in% c(
     "model1i",
@@ -6179,7 +6260,6 @@ get_source_specs_for_model <- function(model_type) {
   return(var_specs_raw)
 }
 
-# Source line 7153: should_run_any_variable
 should_run_any_variable <- function(out_dir, prefix_base, vars, var_specs, overwrite = FALSE) {
 
   if (isTRUE(overwrite)) return(TRUE)
@@ -6198,7 +6278,6 @@ should_run_any_variable <- function(out_dir, prefix_base, vars, var_specs, overw
   any(run_flags, na.rm = TRUE)
 }
 
-# Source line 7184: get_model_outcome_vector
 get_model_outcome_vector <- function(model_type, dat_use, var_name) {
 
   out <- tryCatch({
@@ -6335,6 +6414,10 @@ get_model_outcome_vector <- function(model_type, dat_use, var_name) {
 
     } else if (model_type == "time2x2_2") {
       make_time2x2_data(dat_use, var_name) %>%
+        dplyr::transmute(outcome_value = y)
+
+    } else if (model_type == "time2x4") {
+      make_time2x4_data(dat_use, var_name) %>%
         dplyr::transmute(outcome_value = y)
 
     } else if (model_type %in% c("model3_h3a", "model3i_h3a")) {
@@ -6480,7 +6563,6 @@ get_model_outcome_vector <- function(model_type, dat_use, var_name) {
   as.numeric(out$outcome_value)
 }
 
-# Source line 7465: apply_transform_label
 apply_transform_label <- function(x, transform_used) {
 
   x <- suppressWarnings(as.numeric(x))
@@ -6519,7 +6601,6 @@ apply_transform_label <- function(x, transform_used) {
   stop("Unknown transform label: ", transform_used)
 }
 
-# Source line 7504: make_outcome_specific_spec_one
 make_outcome_specific_spec_one <- function(model_type, var_name, spec_one) {
 
   if (is.null(spec_one)) return(NULL)
@@ -6573,7 +6654,6 @@ make_outcome_specific_spec_one <- function(model_type, var_name, spec_one) {
   spec_one
 }
 
-# Source line 7557: apply_outcome_transform_to_model_df
 apply_outcome_transform_to_model_df <- function(model_df, outcome_col, spec_one) {
 
   transform_used <- spec_one$info$transform_used[[1]]
@@ -6598,7 +6678,6 @@ apply_outcome_transform_to_model_df <- function(model_df, outcome_col, spec_one)
     droplevels()
 }
 
-# Source line 7581: make_outcome_specific_specs_for_model
 make_outcome_specific_specs_for_model <- function(model_type) {
 
   specs_use <- get_source_specs_for_model(model_type)
@@ -6624,7 +6703,6 @@ make_outcome_specific_specs_for_model <- function(model_type) {
   specs_use
 }
 
-# Source line 7787: has_required_rope_rows
 has_required_rope_rows <- function(
     rope_file,
     rope_terms,
@@ -6672,7 +6750,6 @@ has_required_rope_rows <- function(
   TRUE
 }
 
-# Source line 7838: get_rope_terms_for_model
 get_rope_terms_for_model <- function(model_type, target_term) {
 
   if (model_type %in% c("time2x2", "time2x2_2")) {
@@ -6680,6 +6757,18 @@ get_rope_terms_for_model <- function(model_type, target_term) {
       "timepost",
       "conditiondeep",
       "timepost:conditiondeep"
+    ))
+  }
+
+  if (model_type == "time2x4") {
+  return(c(
+    "timetest_avg",
+    "timers3",
+    "timers4",
+    "conditiondeep",
+    "conditiondeep:timetest_avg",
+    "conditiondeep:timers3",
+    "conditiondeep:timers4"
     ))
   }
 
@@ -6718,7 +6807,6 @@ get_rope_terms_for_model <- function(model_type, target_term) {
       "conditiondeep:dayDay2"
     ))
   }
-
 
   if (model_type %in% c("c3a_hrv", "c3a_dass")) {
     return(c(
@@ -6780,7 +6868,6 @@ get_rope_terms_for_model <- function(model_type, target_term) {
   target_term
 }
 
-# Source line 7945: append_new_rows_to_csv_by_key
 append_new_rows_to_csv_by_key <- function(new_df, csv_path, key_cols) {
 
   if (is.null(new_df) || nrow(new_df) == 0) {
@@ -6809,7 +6896,6 @@ append_new_rows_to_csv_by_key <- function(new_df, csv_path, key_cols) {
   out
 }
 
-# Source line 7973: rope_log
 rope_log <- function(..., .line = TRUE) {
   msg <- paste0(...)
   if (.line) {
@@ -6821,7 +6907,6 @@ rope_log <- function(..., .line = TRUE) {
   }
 }
 
-# Source line 7984: should_run_rope_model_prior
 should_run_rope_model_prior <- function(model_type, prior_setting, final_fdr_path, overwrite_rope = FALSE) {
 
   if (isTRUE(overwrite_rope)) return(TRUE)
@@ -6841,7 +6926,6 @@ should_run_rope_model_prior <- function(model_type, prior_setting, final_fdr_pat
   nrow(already_done) == 0
 }
 
-# Source line 8278: standardize_sensitivity_variable_names
 standardize_sensitivity_variable_names <- function(df) {
 
   if (is.null(df) || nrow(df) == 0 || !"variable" %in% names(df)) {
@@ -6860,7 +6944,6 @@ standardize_sensitivity_variable_names <- function(df) {
     )
 }
 
-# Source line 8296: append_new_rows_to_csv
 append_new_rows_to_csv <- function(new_df, csv_path, key_cols) {
 
   if (is.null(new_df) || nrow(new_df) == 0) {

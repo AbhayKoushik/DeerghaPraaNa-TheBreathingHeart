@@ -6,12 +6,10 @@
 # docs/refactor_audit.md. Generated code contains no local paths.
 # ============================================================
 
-# Source line 12857: get_fixef_terms
 get_fixef_terms <- function(fit) {
   rownames(as.data.frame(fixef(fit, summary = TRUE)))
 }
 
-# Source line 12861: detect_interaction_term
 detect_interaction_term <- function(fit) {
   terms <- get_fixef_terms(fit)
   candidates <- terms[str_detect(terms, "time") & str_detect(terms, "condition")]
@@ -19,7 +17,6 @@ detect_interaction_term <- function(fit) {
   candidates[1]
 }
 
-# Source line 12868: detect_time_term
 detect_time_term <- function(fit) {
   terms <- get_fixef_terms(fit)
   candidates <- terms[str_detect(terms, "^time")]
@@ -28,7 +25,6 @@ detect_time_term <- function(fit) {
   candidates[1]
 }
 
-# Source line 12876: detect_condition_term
 detect_condition_term <- function(fit) {
   terms <- get_fixef_terms(fit)
   candidates <- terms[str_detect(terms, "^condition")]
@@ -36,7 +32,6 @@ detect_condition_term <- function(fit) {
   candidates[1]
 }
 
-# Source line 12883: detect_moderation_interaction_term
 detect_moderation_interaction_term <- function(fit, moderator_name) {
   terms <- get_fixef_terms(fit)
   candidates <- terms[str_detect(terms, "^condition") & str_detect(terms, moderator_name)]
@@ -44,7 +39,6 @@ detect_moderation_interaction_term <- function(fit, moderator_name) {
   candidates[1]
 }
 
-# Source line 12940: plot_pre_distributions_hist_combined
 plot_pre_distributions_hist_combined <- function(
     dat_before,
     dat_after,
@@ -108,7 +102,6 @@ plot_pre_distributions_hist_combined <- function(
   dev.off()
 }
 
-# Source line 13039: make_model1_data_lmem
 make_model1_data_lmem <- function(dat_proc, var_name) {
   dat_proc %>%
     dplyr::select(subject, condition, phase, all_of(var_name)) %>%
@@ -131,7 +124,6 @@ make_model1_data_lmem <- function(dat_proc, var_name) {
     droplevels()
 }
 
-# Source line 13061: make_time2x2_data_lmem
 make_time2x2_data_lmem <- function(dat_proc, var_name) {
   dat_proc %>%
     dplyr::filter(phase %in% c(pre_phase, post_phase)) %>%
@@ -151,7 +143,6 @@ make_time2x2_data_lmem <- function(dat_proc, var_name) {
     droplevels()
 }
 
-# Source line 13084: run_model1_lmem
 run_model1_lmem <- function(dat_proc, vars, out_dir) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -174,7 +165,6 @@ run_model1_lmem <- function(dat_proc, vars, out_dir) {
   fits
 }
 
-# Source line 13106: run_time2x2_lmem
 run_time2x2_lmem <- function(dat_proc, vars, out_dir) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -198,7 +188,6 @@ run_time2x2_lmem <- function(dat_proc, vars, out_dir) {
   fits
 }
 
-# Source line 13129: run_delta_lmem
 run_delta_lmem <- function(dat_proc, vars, out_dir) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -221,7 +210,6 @@ run_delta_lmem <- function(dat_proc, vars, out_dir) {
   fits
 }
 
-# Source line 13229: make_model2_data_lmem
 make_model2_data_lmem <- function(dat_proc, var_name) {
   dat_use <- dat_proc %>%
     dplyr::filter(time %in% c("pre", "post")) %>%
@@ -254,7 +242,6 @@ make_model2_data_lmem <- function(dat_proc, var_name) {
   out
 }
 
-# Source line 13261: make_dass_time2x2_data
 make_dass_time2x2_data <- function(dat_proc, var_name) {
   dat_proc %>%
     filter(time %in% c(dass_pre_time, dass_post_time)) %>%
@@ -273,7 +260,6 @@ make_dass_time2x2_data <- function(dat_proc, var_name) {
     droplevels()
 }
 
-# Source line 13279: make_dass_delta_data
 make_dass_delta_data <- function(dat_proc, var_name) {
   dat_proc %>%
     select(subject, condition, time, all_of(var_name)) %>%
@@ -294,7 +280,6 @@ make_dass_delta_data <- function(dat_proc, var_name) {
     droplevels()
 }
 
-# Source line 13303: run_model2_lmem
 run_model2_lmem <- function(dat_proc, vars, out_dir) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -317,7 +302,6 @@ run_model2_lmem <- function(dat_proc, vars, out_dir) {
   fits
 }
 
-# Source line 13325: run_dass_time2x2_lmem
 run_dass_time2x2_lmem <- function(dat_proc, vars, out_dir) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -341,7 +325,6 @@ run_dass_time2x2_lmem <- function(dat_proc, vars, out_dir) {
   fits
 }
 
-# Source line 13348: run_dass_delta_lmem
 run_dass_delta_lmem <- function(dat_proc, vars, out_dir) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -364,7 +347,6 @@ run_dass_delta_lmem <- function(dat_proc, vars, out_dir) {
   fits
 }
 
-# Source line 13455: mean_if_both_finite
 mean_if_both_finite <- function(a, b) {
   out <- rep(NA_real_, length(a))
   ok <- is.finite(a) & is.finite(b)
@@ -372,7 +354,6 @@ mean_if_both_finite <- function(a, b) {
   out
 }
 
-# Source line 13462: build_h3_dataset
 build_h3_dataset <- function(dat_long, var_name, moderator_var, moderator_name) {
   dat_use <- dat_long %>%
     dplyr::filter(phase %in% c("rs1", pre_phase, post_phase)) %>%
@@ -446,7 +427,6 @@ build_h3_dataset <- function(dat_long, var_name, moderator_var, moderator_name) 
   out
 }
 
-# Source line 13541: run_model3_h3a_lmem
 run_model3_h3a_lmem <- function(dat_long, vars, out_dir) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -475,7 +455,6 @@ run_model3_h3a_lmem <- function(dat_long, vars, out_dir) {
   fits
 }
 
-# Source line 13569: run_model4_h3b_lmem
 run_model4_h3b_lmem <- function(dat_long, vars, out_dir) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -504,7 +483,6 @@ run_model4_h3b_lmem <- function(dat_long, vars, out_dir) {
   fits
 }
 
-# Source line 13658: mean_if_all_finite
 mean_if_all_finite <- function(...) {
   vals <- list(...)
   mat <- do.call(cbind, vals)
@@ -514,7 +492,6 @@ mean_if_all_finite <- function(...) {
   out
 }
 
-# Source line 13667: build_c1_dataset
 build_c1_dataset <- function(dat_long, var_name, predictor_type = c("intervention", "dose")) {
   predictor_type <- match.arg(predictor_type)
 
@@ -591,7 +568,6 @@ build_c1_dataset <- function(dat_long, var_name, predictor_type = c("interventio
   }
 }
 
-# Source line 13747: run_control_c1a_lmem
 run_control_c1a_lmem <- function(dat_long, vars, out_dir) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -619,7 +595,6 @@ run_control_c1a_lmem <- function(dat_long, vars, out_dir) {
   fits
 }
 
-# Source line 13774: run_control_c1b_lmem
 run_control_c1b_lmem <- function(dat_long, vars, out_dir) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -647,7 +622,6 @@ run_control_c1b_lmem <- function(dat_long, vars, out_dir) {
   fits
 }
 
-# Source line 14031: count_sex_included_subjects
 count_sex_included_subjects <- function(included_subjects, meta_subject_all) {
 
   included_subjects <- as.character(included_subjects)
@@ -662,7 +636,6 @@ count_sex_included_subjects <- function(included_subjects, meta_subject_all) {
     arrange(Sex)
 }
 
-# Source line 14055: detect_main_effect_term
 detect_main_effect_term <- function(fit, var_pattern) {
   terms <- get_fixef_terms(fit)
   candidates <- terms[str_detect(terms, var_pattern) & !str_detect(terms, ":")]
@@ -670,7 +643,6 @@ detect_main_effect_term <- function(fit, var_pattern) {
   candidates[1]
 }
 
-# Source line 14062: extract_sex_condition_draws
 extract_sex_condition_draws <- function(fit, variable, moderator_name = "sex_group") {
   if (is.null(fit)) return(NULL)
 
@@ -702,7 +674,6 @@ extract_sex_condition_draws <- function(fit, variable, moderator_name = "sex_gro
   )
 }
 
-# Source line 14093: extract_order_condition_draws
 extract_order_condition_draws <- function(fit, variable, moderator_name = "order_group") {
   if (is.null(fit)) return(NULL)
 
@@ -740,7 +711,6 @@ extract_order_condition_draws <- function(fit, variable, moderator_name = "order
   )
 }
 
-# Source line 14130: extract_factor_conditional_draws
 extract_factor_conditional_draws <- function(fit, variable, moderator_name, level_ref, level_alt) {
   if (is.null(fit)) return(NULL)
 
@@ -776,7 +746,6 @@ extract_factor_conditional_draws <- function(fit, variable, moderator_name, leve
   )
 }
 
-# Source line 14169: build_c2a_order_dataset_hrv_lmem
 build_c2a_order_dataset_hrv_lmem <- function(dat_proc, var_name, meta_order) {
   dat_proc %>%
     select(subject, condition, phase, all_of(var_name)) %>%
@@ -805,7 +774,6 @@ build_c2a_order_dataset_hrv_lmem <- function(dat_proc, var_name, meta_order) {
     droplevels()
 }
 
-# Source line 14202: build_c3a_age_dataset_hrv_lmem
 build_c3a_age_dataset_hrv_lmem <- function(dat_proc, var_name, meta_demo) {
   dat_proc %>%
     select(subject, condition, phase, all_of(var_name)) %>%
@@ -840,7 +808,6 @@ build_c3a_age_dataset_hrv_lmem <- function(dat_proc, var_name, meta_demo) {
     droplevels()
 }
 
-# Source line 14241: build_c3b_sex_dataset_hrv_lmem
 build_c3b_sex_dataset_hrv_lmem <- function(dat_proc, var_name, meta_demo) {
   dat_proc %>%
     select(subject, condition, phase, all_of(var_name)) %>%
@@ -873,7 +840,6 @@ build_c3b_sex_dataset_hrv_lmem <- function(dat_proc, var_name, meta_demo) {
     droplevels()
 }
 
-# Source line 14278: build_c3c_bmi_dataset_hrv_lmem
 build_c3c_bmi_dataset_hrv_lmem <- function(dat_proc, var_name, meta_demo) {
   dat_proc %>%
     select(subject, condition, phase, all_of(var_name)) %>%
@@ -908,7 +874,6 @@ build_c3c_bmi_dataset_hrv_lmem <- function(dat_proc, var_name, meta_demo) {
     droplevels()
 }
 
-# Source line 14317: build_c2a_order_dataset_dass_lmem
 build_c2a_order_dataset_dass_lmem <- function(dat_proc, var_name, meta_order) {
   dat_proc %>%
     select(subject, condition, time, all_of(var_name)) %>%
@@ -941,7 +906,6 @@ build_c2a_order_dataset_dass_lmem <- function(dat_proc, var_name, meta_order) {
     droplevels()
 }
 
-# Source line 14350: build_c3a_age_dataset_dass_lmem
 build_c3a_age_dataset_dass_lmem <- function(dat_proc, var_name, meta_demo) {
   dat_proc %>%
     select(subject, condition, time, all_of(var_name)) %>%
@@ -976,7 +940,6 @@ build_c3a_age_dataset_dass_lmem <- function(dat_proc, var_name, meta_demo) {
     droplevels()
 }
 
-# Source line 14384: build_c3b_sex_dataset_dass_lmem
 build_c3b_sex_dataset_dass_lmem <- function(dat_proc, var_name, meta_demo) {
   dat_proc %>%
     select(subject, condition, time, all_of(var_name)) %>%
@@ -1009,7 +972,6 @@ build_c3b_sex_dataset_dass_lmem <- function(dat_proc, var_name, meta_demo) {
     droplevels()
 }
 
-# Source line 14416: build_c3c_bmi_dataset_dass_lmem
 build_c3c_bmi_dataset_dass_lmem <- function(dat_proc, var_name, meta_demo) {
   dat_proc %>%
     select(subject, condition, time, all_of(var_name)) %>%
@@ -1044,7 +1006,6 @@ build_c3c_bmi_dataset_dass_lmem <- function(dat_proc, var_name, meta_demo) {
     droplevels()
 }
 
-# Source line 14450: make_post_pre_with_metadata_data
 make_post_pre_with_metadata_data <- function(dat_proc, var_name, meta_df, moderator_type = c("Order", "Age", "Sex", "BMI")) {
   moderator_type <- match.arg(moderator_type)
 
@@ -1099,7 +1060,6 @@ make_post_pre_with_metadata_data <- function(dat_proc, var_name, meta_df, modera
   out %>% droplevels()
 }
 
-# Source line 14504: make_post_pre_with_metadata_data_dass
 make_post_pre_with_metadata_data_dass <- function(dat_proc, var_name, meta_df, moderator_type = c("Order", "Age", "Sex", "BMI")) {
   moderator_type <- match.arg(moderator_type)
 
@@ -1154,7 +1114,6 @@ make_post_pre_with_metadata_data_dass <- function(dat_proc, var_name, meta_df, m
   out %>% droplevels()
 }
 
-# Source line 14563: run_control_c2a_order_lmem
 run_control_c2a_order_lmem <- function(dat_proc, vars, out_dir, meta_order) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -1178,7 +1137,6 @@ run_control_c2a_order_lmem <- function(dat_proc, vars, out_dir, meta_order) {
   fits
 }
 
-# Source line 14586: run_control_c3a_age_lmem
 run_control_c3a_age_lmem <- function(dat_proc, vars, out_dir, meta_demo) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -1202,7 +1160,6 @@ run_control_c3a_age_lmem <- function(dat_proc, vars, out_dir, meta_demo) {
   fits
 }
 
-# Source line 14609: run_control_c3b_sex_lmem
 run_control_c3b_sex_lmem <- function(dat_proc, vars, out_dir, meta_demo) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -1226,7 +1183,6 @@ run_control_c3b_sex_lmem <- function(dat_proc, vars, out_dir, meta_demo) {
   fits
 }
 
-# Source line 14632: run_control_c3c_bmi_lmem
 run_control_c3c_bmi_lmem <- function(dat_proc, vars, out_dir, meta_demo) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -1250,7 +1206,6 @@ run_control_c3c_bmi_lmem <- function(dat_proc, vars, out_dir, meta_demo) {
   fits
 }
 
-# Source line 14661: run_control_c2a_order_dass_lmem
 run_control_c2a_order_dass_lmem <- function(dat_proc, vars, out_dir, meta_order) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -1274,7 +1229,6 @@ run_control_c2a_order_dass_lmem <- function(dat_proc, vars, out_dir, meta_order)
   fits
 }
 
-# Source line 14684: run_control_c3a_age_dass_lmem
 run_control_c3a_age_dass_lmem <- function(dat_proc, vars, out_dir, meta_demo) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -1298,7 +1252,6 @@ run_control_c3a_age_dass_lmem <- function(dat_proc, vars, out_dir, meta_demo) {
   fits
 }
 
-# Source line 14707: run_control_c3b_sex_dass_lmem
 run_control_c3b_sex_dass_lmem <- function(dat_proc, vars, out_dir, meta_demo) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -1322,7 +1275,6 @@ run_control_c3b_sex_dass_lmem <- function(dat_proc, vars, out_dir, meta_demo) {
   fits
 }
 
-# Source line 14730: run_control_c3c_bmi_dass_lmem
 run_control_c3c_bmi_dass_lmem <- function(dat_proc, vars, out_dir, meta_demo) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -1346,7 +1298,6 @@ run_control_c3c_bmi_dass_lmem <- function(dat_proc, vars, out_dir, meta_demo) {
   fits
 }
 
-# Source line 14839: save_control_lmem_summary_tables
 save_control_lmem_summary_tables <- function(vars, out_dir, prefix) {
   all_fixef_lmem <- collect_lmem_fixef(vars, out_dir, prefix)
   all_anova_lmem <- collect_lmem_anova(vars, out_dir, prefix)
@@ -1366,7 +1317,6 @@ save_control_lmem_summary_tables <- function(vars, out_dir, prefix) {
   }
 }
 
-# Source line 14873: make_custom_posterior_panel_dass
 make_custom_posterior_panel_dass <- function(
     posterior_df,
     out_dir,
@@ -1426,7 +1376,6 @@ make_custom_posterior_panel_dass <- function(
   invisible(p)
 }
 
-# Source line 14984: make_intervention_long_data
 make_intervention_long_data <- function(dat_long, vars) {
   needed_phases <- c(pre_phase, "test1", "test2")
 
@@ -1456,7 +1405,6 @@ make_intervention_long_data <- function(dat_long, vars) {
   dat_int
 }
 
-# Source line 15033: make_model1i_data
 make_model1i_data <- function(dat_proc, var_name) {
   dat_wide <- dat_proc %>%
     dplyr::select(subject, condition, phase, dplyr::all_of(var_name)) %>%
@@ -1488,7 +1436,6 @@ make_model1i_data <- function(dat_proc, var_name) {
     droplevels()
 }
 
-# Source line 15064: make_time2x2i_data
 make_time2x2i_data <- function(dat_proc, var_name) {
   dat_wide <- dat_proc %>%
     dplyr::select(subject, condition, phase, dplyr::all_of(var_name)) %>%
@@ -1529,7 +1476,6 @@ make_time2x2i_data <- function(dat_proc, var_name) {
     droplevels()
 }
 
-# Source line 15104: make_deltai_data
 make_deltai_data <- function(dat_proc, var_name) {
   dat_wide <- dat_proc %>%
     dplyr::select(subject, condition, phase, dplyr::all_of(var_name)) %>%
@@ -1559,7 +1505,6 @@ make_deltai_data <- function(dat_proc, var_name) {
     droplevels()
 }
 
-# Source line 15140: build_h3i_dataset
 build_h3i_dataset <- function(dat_long, var_name,
                               moderator_var,
                               moderator_name,
@@ -1628,7 +1573,6 @@ build_h3i_dataset <- function(dat_long, var_name,
   model_df
 }
 
-# Source line 15214: run_model1i_lmem
 run_model1i_lmem <- function(dat_proc, vars, out_dir) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -1651,7 +1595,6 @@ run_model1i_lmem <- function(dat_proc, vars, out_dir) {
   fits
 }
 
-# Source line 15236: run_time2x2i_lmem
 run_time2x2i_lmem <- function(dat_proc, vars, out_dir) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -1675,7 +1618,6 @@ run_time2x2i_lmem <- function(dat_proc, vars, out_dir) {
   fits
 }
 
-# Source line 15259: run_deltai_lmem
 run_deltai_lmem <- function(dat_proc, vars, out_dir) {
   fits <- vector("list", length(vars))
   names(fits) <- vars
@@ -1698,7 +1640,6 @@ run_deltai_lmem <- function(dat_proc, vars, out_dir) {
   fits
 }
 
-# Source line 15281: run_model3i_h3a_lmem
 run_model3i_h3a_lmem <- function(dat_long, vars, out_dir,
                                  pre_phase = "rs2",
                                  int_phase = "test_avg") {
@@ -1763,7 +1704,6 @@ run_model3i_h3a_lmem <- function(dat_long, vars, out_dir,
   fits
 }
 
-# Source line 15345: run_model4i_h3b_lmem
 run_model4i_h3b_lmem <- function(dat_long, vars, out_dir,
                                  pre_phase = "rs2",
                                  int_phase = "test_avg") {
@@ -1828,12 +1768,10 @@ run_model4i_h3b_lmem <- function(dat_long, vars, out_dir,
   fits
 }
 
-# Source line 15486: fmt_num
 fmt_num <- function(x, digits = 2) {
   ifelse(is.na(x), "NA", formatC(x, format = "f", digits = digits))
 }
 
-# Source line 15490: fmt_p_lmem
 fmt_p_lmem <- function(p) {
   case_when(
     is.na(p)      ~ "p = NA",
@@ -1842,7 +1780,6 @@ fmt_p_lmem <- function(p) {
   )
 }
 
-# Source line 15498: fmt_effect
 fmt_effect <- function(est, lo, hi, p) {
   paste0(
     fmt_num(est), " [", fmt_num(lo), ", ", fmt_num(hi), "], ",
@@ -1850,20 +1787,17 @@ fmt_effect <- function(est, lo, hi, p) {
   )
 }
 
-# Source line 15527: pick_first_matching_term
 pick_first_matching_term <- function(term_vec, patterns) {
   hits <- term_vec[str_detect(term_vec, str_c(patterns, collapse = "|"))]
   if (length(hits) == 0) return(NA_character_)
   hits[1]
 }
 
-# Source line 15536: save_concise_table
 save_concise_table <- function(df, out_file) {
   readr::write_csv(df, out_file)
   invisible(df)
 }
 
-# Source line 15541: make_concise_lmem_table
 make_concise_lmem_table <- function(
     fixef_csv,
     model_type = c(
@@ -2436,7 +2370,6 @@ make_concise_lmem_table <- function(
   stop("Unsupported model_type: ", model_type)
 }
 
-# Source line 16113: make_slide_ready_lmem_table
 make_slide_ready_lmem_table <- function(
     fixef_csv,
     model_type = c(
@@ -3072,7 +3005,6 @@ make_slide_ready_lmem_table <- function(
   stop("Unsupported model_type: ", model_type)
 }
 
-# Source line 17032: make_dass_prepost_data
 make_dass_prepost_data <- function(
     dat_dass,
     subj_var,
@@ -3117,7 +3049,6 @@ make_dass_prepost_data <- function(
     )
 }
 
-# Source line 17076: make_phys_delta_data
 make_phys_delta_data <- function(
     dat_long,
     phys_var,
@@ -3172,7 +3103,6 @@ make_phys_delta_data <- function(
     )
 }
 
-# Source line 17130: make_testavg_dat
 make_testavg_dat <- function(dat_int_proc, phys_vars) {
 
   # keep all non-physiology columns from rs2 rows
@@ -3216,7 +3146,6 @@ make_testavg_dat <- function(dat_int_proc, phys_vars) {
   out
 }
 
-# Source line 17185: build_assoc_dataset
 build_assoc_dataset <- function(
     dat_dass,
     dat_long,
@@ -3326,7 +3255,6 @@ build_assoc_dataset <- function(
   dat_assoc
 }
 
-# Source line 17294: build_assoc_dataset_testavg
 build_assoc_dataset_testavg <- function(
     dat_dass,
     dat_testavg_proc,
@@ -3484,7 +3412,6 @@ build_assoc_dataset_testavg <- function(
   dat_assoc
 }
 
-# Source line 17451: run_assoc_lmem
 run_assoc_lmem <- function(
     dat_dass,
     dat_long,
@@ -3553,7 +3480,6 @@ run_assoc_lmem <- function(
   fits
 }
 
-# Source line 17519: collect_assoc_lmem_fixef
 collect_assoc_lmem_fixef <- function(subj_vars, phys_vars, out_dir) {
   purrr::map_dfr(subj_vars, function(sv) {
     purrr::map_dfr(phys_vars, function(pv) {
@@ -3574,7 +3500,6 @@ collect_assoc_lmem_fixef <- function(subj_vars, phys_vars, out_dir) {
   })
 }
 
-# Source line 17539: run_assoc_lmem_testavg
 run_assoc_lmem_testavg <- function(
     dat_dass,
     dat_testavg_proc,
@@ -3647,7 +3572,6 @@ run_assoc_lmem_testavg <- function(
   fits
 }
 
-# Source line 17611: collect_assoc_lmem_anova
 collect_assoc_lmem_anova <- function(subj_vars, phys_vars, out_dir) {
   purrr::map_dfr(subj_vars, function(sv) {
     purrr::map_dfr(phys_vars, function(pv) {
@@ -3668,7 +3592,6 @@ collect_assoc_lmem_anova <- function(subj_vars, phys_vars, out_dir) {
   })
 }
 
-# Source line 17631: save_assoc_lmem_summary_tables
 save_assoc_lmem_summary_tables <- function(subj_vars, phys_vars, out_dir) {
   lmem_dir <- file.path(out_dir, "lmem")
   dir.create(lmem_dir, recursive = TRUE, showWarnings = FALSE)
@@ -3697,7 +3620,6 @@ save_assoc_lmem_summary_tables <- function(subj_vars, phys_vars, out_dir) {
   }
 }
 
-# Source line 17713: make_slide_ready_assoc_lmem_table
 make_slide_ready_assoc_lmem_table <- function(
     fixef_csv,
     subjective_labels = c(

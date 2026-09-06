@@ -15,22 +15,27 @@ prepare_variable_specs <- function() {
   intervention_dir <- file.path(output_paths$summaries, "variable_specs", "intervention")
   sustained_dir <- file.path(output_paths$summaries, "variable_specs", "late_recovery")
   c1_dir <- file.path(output_paths$summaries, "variable_specs", "c1")
+  time2x4_dir <- file.path(output_paths$summaries, "variable_specs", "time2x4")
 
   dat_rs_i <- make_intervention_test_avg_raw(dat_long_raw, model_vars)
   dat_rs_s <- make_sustained_rs4_raw(dat_long_raw, model_vars)
+  dat_time2x4_raw <- make_time2x4_source(dat_long_raw, model_vars)
 
   raw <- build_variable_family_specs_raw(dat_rs, dat_dass, model_vars, model_dass_vars, raw_dir)
   intervention <- build_variable_family_specs_raw(dat_rs_i, dat_dass, model_vars, character(), intervention_dir)
   sustained <- build_variable_family_specs_raw(dat_rs_s, dat_dass, model_vars, character(), sustained_dir)
   c1 <- build_variable_family_specs_raw(dat_long_raw, dat_dass, model_vars, character(), c1_dir)
+  time2x4 <- build_variable_family_specs_raw(dat_time2x4_raw, dat_dass, model_vars, character(), time2x4_dir)
 
   list(
     var_specs_raw = raw$specs,
     var_specs_i_raw = intervention$specs,
     var_specs_s_raw = sustained$specs,
     var_specs_c1_raw = c1$specs,
+    var_specs_time2x4_raw = time2x4$specs,
     dat_rs_i = dat_rs_i,
-    dat_rs_s = dat_rs_s
+    dat_rs_s = dat_rs_s,
+    dat_time2x4_raw = dat_time2x4_raw
   )
 }
 

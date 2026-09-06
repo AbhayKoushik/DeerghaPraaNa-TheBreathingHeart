@@ -61,7 +61,7 @@ registry_counts <- vapply(
 )
 
 stopifnot(
-  length(model_types) == 45L,
+  length(model_types) == 46L,
   all(registry_counts == 1L)
 )
 
@@ -302,9 +302,9 @@ if (nrow(invalid_fits) > 0L) {
 }
 
 stopifnot(
-  nrow(validation_results) == 45L,
+  nrow(validation_results) == 46L,
   nrow(failures) == 0L,
-  nrow(fit_audit) == 485L,
+  nrow(fit_audit) == 498L,
   all(fit_audit$has_priors),
   all(fit_audit$rows > 0L),
   !exists(
@@ -316,8 +316,8 @@ stopifnot(
 
 cat(
   "\nR pipeline validation passed:\n",
-  "  45 model types\n",
-  "  485 model-variable paths\n",
+  "  46 model types\n",
+  "  498 model-variable paths\n",
   "  no Bayesian sampling performed\n",
   sep = ""
 )
